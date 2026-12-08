@@ -1,23 +1,27 @@
-# Learn Korean: Basic to Pro
+# Learn Korean with AQI
 
-Static website hosted on GitHub Pages.
+Website: https://learnkoreanwithaqi.github.io/ (GitHub Pages, static files).
+Accounts, plans and progress: Google Sheet + Apps Script (link in `config.js`).
 
-- `index.html` - the site
-- `style.css` - styling (keep next to index.html)
-- `config.js` - settings: Google Sheet link and Google Client ID
-- `assets/` - lesson images (keep next to index.html)
-- `SETUP-GOOGLE-SHEET.md` - how to use your Google Drive as the database
-- `.nojekyll` - tells GitHub to serve files as-is
-- `p/` and `l/` - Reading and Listening question pictures (from question-pictures.zip)
+## What is in this repo (public)
+- `index.html`, `app.js`, `style.css`, `sw.js`, `version.json`, `offline-manifest.json`, `offline.html`, `manifest.webmanifest`, icons
+- `config.js` - your settings (Google Sheet link, Google Client ID, Facebook link)
+- `i1` to `i5` - pictures used by the app (Lesson 1 and free content only)
+- `m/` - free data (flashcard examples, conversations)
+- `vpack/` - teacher voices for flashcards and conversations
+- `la/index.json` - which lessons have lesson audio
+- `fonts/`, `.nojekyll`
 
-## Upload these files to GitHub (v4 update)
-index.html, style.css, sw.js, manifest.webmanifest, icon-192.png, icon-512.png (new: lets phones "Add to Home Screen" and makes repeat visits load instantly). Keep your own config.js. Then reload with Ctrl+Shift+R.
+## What is NOT in this repo (private, paid content)
+Lessons 2-55 pages, reading/listening question pictures, CBT/UBT mock tests, listening scripts,
+lesson videos and lesson audio live in a **private Google Drive folder**. The website asks the
+Apps Script for each file with the user's sign-in, and the script checks the user's plan first.
+See `PRIVATE-FILES.md` (in the update zip) for the setup.
 
-## Every update from now on
-Upload these files to GitHub (all of them, every time): index.html, style.css, sw.js, version.json, offline-manifest.json, offline.html, manifest.webmanifest, config.js only if you changed it (they change together on each update). Phones and tablets that have the site open will notice the new version.json and refresh themselves, no hard reload needed.
+## Every update
+Upload: `index.html`, `app.js`, `style.css`, `sw.js`, `version.json`, `offline-manifest.json`
+(plus any folders listed in the update notes). Phones update themselves.
 
-## Speed update (one-time): upload the image folders first
-Pictures now load only when a page needs them, so the site opens much faster.
-1. Upload the folders `i1`, `i2`, `i3`, `i4`, `i5` to the repo root (GitHub allows about 100 files per upload, so do one folder at a time).
-2. Then upload `index.html`, `style.css`, `sw.js`, `version.json`, `offline-manifest.json`.
-3. Later updates only need those four files. Do not delete `p`, `l` or `config.js`.
+## Lesson videos and audio
+Make them with the Lesson video kit, then upload to the private Drive folder:
+`v__lesson-01.mp4` (video) and `la__L01.mp3` (lesson audio).
