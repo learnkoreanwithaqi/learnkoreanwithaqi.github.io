@@ -1,5 +1,5 @@
-var V="lk-1796698017",D="kn-lessons";
-self.addEventListener("install",function(e){e.waitUntil(caches.open(V).then(function(c){return Promise.all(["./","offline.html","icon-192.png","icon-512.png","manifest.webmanifest","app.js?v=1796698017","style.css?v=1796698017","config.js?v=1796698017"].map(function(u){return fetch(new Request(u,{cache:"reload"})).then(function(r){if(r&&r.ok&&r.status===200)return c.put(u,r)}).catch(function(){})}))}).then(function(){return self.skipWaiting()}))});
+var V="lk-1796728553",D="kn-lessons";
+self.addEventListener("install",function(e){e.waitUntil(caches.open(V).then(function(c){return Promise.all(["./","offline.html","icon-192.png","icon-512.png","manifest.webmanifest","app.js?v=1796728553","style.css?v=1796728553","config.js?v=1796728553"].map(function(u){return fetch(new Request(u,{cache:"reload"})).then(function(r){if(r&&r.ok&&r.status===200)return c.put(u,r)}).catch(function(){})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==V&&x.indexOf("kn-")!==0}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 function put(n,r,x){if(x&&x.ok&&x.status===200){var c=x.clone();caches.open(n).then(function(h){h.put(r,c)}).catch(function(){})}return x}
 self.addEventListener("fetch",function(e){var r=e.request;if(r.method!=="GET")return;var u=new URL(r.url);if(u.origin!==location.origin||/version\.json$/.test(u.pathname))return;
