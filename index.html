@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-N0TmY8KXYgdN9RQDy0qW/Q1fdQWOfjA6Zna9PFtIfnU=' 'sha256-4UBGii6Q6DeCRU8ucuT10mzER3HY4VjKb5YgosweEMY=' 'sha256-2swUuvCmrfZB9k3qWgu3VRdX6tu1idW7yQuNHd3ls9E=' 'sha256-gTB7MVik/t8QqpHYuNBXSsWF2eyflDRlSt9liUDDSmo=' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.googleusercontent.com; media-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'">
+<script>(function(){var V="1796698017";window.KVER=V;
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__kdp=e});
+try{var u0=new URL(location.href);if(u0.searchParams.has("v")){u0.searchParams.delete("v");history.replaceState(null,"",u0.pathname+u0.search+u0.hash)}}catch(e){}
+function wipe(){return Promise.all([navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister().catch(function(){})}))}):0,window.caches?caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("kn-")!==0}).map(function(k){return caches.delete(k)}))}):0]).catch(function(){})}
+function go(v){wipe().then(function(){var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())})}
+function banner(v){if(document.getElementById("kupd")||!document.body)return;var b=document.createElement("div");b.id="kupd";b.setAttribute("role","status");b.innerHTML="<span>A new version is ready.</span><button type='button'>Update now</button><button type='button' class='kx' aria-label='Later' style='background:transparent;color:#09213a;font-size:20px;padding:0 10px'>×</button>";b.querySelector("button").onclick=function(){go(v)};b.querySelector(".kx").onclick=function(){b.remove()};document.body.appendChild(b)}
+function get(){return fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()})}
+var t0=Date.now(),hid=0;document.addEventListener("visibilitychange",function(){if(document.hidden)hid=Date.now()});
+function busy(){var b=document.querySelector("nav button.on"),t=b&&b.dataset.t;return t==="m"||t==="u"||!!document.getElementById("ktr")}
+window.kRepair=function(){return wipe().then(function(){var u=new URL(location.href);u.searchParams.delete("reset");u.searchParams.set("v",String(Date.now()));location.replace(u.toString())})};
+if(/[?&]reset=1/.test(location.search))window.kRepair();
+function chk(){if(navigator.onLine===false)return;var away=hid&&Date.now()-hid>60000&&!document.hidden;if(!document.hidden)hid=0;get().then(function(j){if(!j||!j.v||j.v===V)return;var f=document.getElementById("accF");var onLogin=f&&f.offsetParent!==null;var n=+sessionStorage.getItem("kvn_"+j.v)||0,fresh=Date.now()-t0<20000||away;if(n<2&&!busy()&&(onLogin||fresh)){sessionStorage.setItem("kvn_"+j.v,String(n+1));go(j.v)}else banner(j.v)}).catch(function(){})}
+window.kUpdate=function(say){say=say||function(){};if(navigator.onLine===false)return say("You are offline. Updates need internet.");say("Checking…");get().then(function(j){if(j&&j.v&&j.v!==V){say("Updating…");go(j.v)}else say("You have the latest version.")}).catch(function(){say("Could not check. Try again when you have a good connection.")})};
+addEventListener("load",function(){chk();setInterval(chk,300000)});document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});addEventListener("focus",chk);addEventListener("online",chk);addEventListener("pageshow",function(e){if(e.persisted)chk()})})();</script>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<script src="config.js?v=1796698017"></script>
+
+<script>document.documentElement.classList.add("acc-locked")</script>
+<script>(function(){try{var t=localStorage.getItem("ktheme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learn Korean: Basic to Pro</title>
+<meta name="description" content="Learn Korean step by step with AQI: Hangul, 55 illustrated lessons, 7,340 flashcards with teacher voice, conversations, 960 EPS-TOPIK exam questions and 100 timed mock tests.">
+<meta name="theme-color" content="#0b1e33">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Learn Korean with AQI"><meta property="og:title" content="Learn Korean: Basic to Pro"><meta property="og:description" content="From the first letters to EPS-TOPIK exam practice: lessons, flashcards, conversations and mock tests.">
+<meta property="og:image" content="https://jayrtabunan.github.io/learn-korean/icon-512.png"><meta property="og:url" content="https://jayrtabunan.github.io/learn-korean/"><meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230b1e33'/%3E%3Ctext x='32' y='43' font-size='32' font-weight='700' text-anchor='middle' fill='%237fb8ee' font-family='Malgun Gothic,Apple SD Gothic Neo,sans-serif'%3E%ED%95%9C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=1796698017">
+</head>
+<body>
+<main>
+<header class="top"><div class="brand"><img class="logoimg" alt="Learn Korean with AQI" src="icon-192.png"><div><h1>한국어 <em>Learn Korean</em></h1><p class="sub">From first letters to EPS-TOPIK, step by step</p></div><div class="tpick" role="group" aria-label="Teacher voice"><span class="tl">TEACHER</span><button type="button" data-tv="m" aria-pressed="false">👨‍🏫<span class="tt2"> Male</span></button><button type="button" data-tv="f" aria-pressed="false">👩‍🏫<span class="tt2"> Female</span></button><select id="tsp" aria-label="Speech speed"><option value="0.6">🐢 Slow</option><option value="0.85" selected>Normal</option><option value="1">Natural</option></select></div></div>
+<nav>
+<button class="on" data-t="h">Home</button>
+<button data-t="l">Lessons</button>
+<button data-t="v">Flashcards</button>
+<button data-t="c">Conversation</button>
+<button data-t="s1">EPS-TOPIK Book 1 Summary</button>
+<button data-t="s2">EPS-TOPIK Book 2 Summary</button>
+<button data-t="q">960 Question - Reading</button>
+<button data-t="n">960 Question - Listening</button>
+<button data-t="m">CBT Mock Test</button>
+<button data-t="u">UBT Mock Test</button>
+<button data-t="mr">Mock Test Results</button>
+<button data-t="sib">Self Introduction Builder</button>
+<button data-t="sk">Skill Test</button>
+<button data-t="kn">Your Korean Name</button>
+</nav></header>
+<section class="hero" id="hero"><div class="hero-grid">
+<div><p class="eyebrow"><span class="eyebrow-line"></span>KOREAN · EPS-TOPIK · EVERYDAY SPEAKING</p>
+<h2>Learn Korean <span>step by step.</span></h2>
+<p class="hero-lead">From the first letters to <strong>EPS-TOPIK exam practice</strong>. Study 55 lessons, drill flashcards, practise conversations, take timed mock tests, and prepare for your skill test and interview.</p>
+<div class="hero-actions"><button class="hbtn p" data-go="l">Start lessons <span aria-hidden="true">↗</span></button><button class="hbtn s" data-go="m">Take a mock test</button></div>
+<div class="hero-facts"><div><strong>55</strong><span>lessons</span></div><div><strong>7,340</strong><span>flashcards</span></div><div><strong>960</strong><span>exam questions</span></div><div><strong>100</strong><span>mock tests</span></div><div class="hf-tools"><div class="hf-go" data-go="s1" role="button" tabindex="0"><strong>Book 1 &amp; 2</strong><span>summary</span></div><div class="hf-go" data-go="sib" role="button" tabindex="0"><strong>Self Intro</strong><span>builder</span></div><div class="hf-go" data-go="sk" role="button" tabindex="0"><strong>Skill</strong><span>test</span></div></div></div></div>
+<div class="hero-visual" aria-hidden="true"><div class="visual-card"><div class="window-bar"><i></i><i></i><i></i><span>hangul_basics</span></div><div class="terminal-content">
+<p><span class="code-muted">01</span> <span class="code-blue">안녕하세요</span> = hello</p>
+<p><span class="code-muted">02</span> <span class="code-blue">감사합니다</span> = thank you</p>
+<p><span class="code-muted">03</span> <span class="code-blue">제 이름은</span> <span class="code-green">___</span> 입니다</p>
+<div class="terminal-rule"></div><div class="status-row"><span class="status-dot"></span> Listen, repeat, practise</div></div></div></div>
+</div></section>
+
+
+<details class="vset"><summary>🔊 Voice settings (teacher voice)</summary><div class="vbox"><label>Voice<select id="vsel" class="sel"></select></label><label>Speed<select id="vspd" class="sel"><option value="0.6">Slow</option><option value="0.85" selected>Normal</option><option value="1">Natural</option></select></label><label>Tone<select id="vpit" class="sel"><option value="1" selected>Normal</option><option value="0.8">Deeper</option><option value="1.2">Higher</option></select></label><button class="chip" id="vtest">▶ Test voice</button><p class="mu" id="vtip">No real male Korean voice is installed on this device, so male voices use a lower pitch. For a natural male voice, open this page in Microsoft Edge and pick “Microsoft InJoon Online (Natural)”. On Android, install Korean voice data in the Text-to-speech settings.</p></div></details>
+<section id="h" class="show"></section>
+<section id="l"></section>
+
+<section id="v">
+<div class="fsearch"><input id="fq" type="text" placeholder="Search flashcards: Korean or English (e.g. 가게 or shop)" autocomplete="off" aria-label="Search flashcards"><button class="chip" id="fqc" type="button" aria-label="Clear search" hidden>✕ Clear</button></div><p class="mu fqn" id="fqn" hidden></p>
+<div class="chips" id="lvs"></div>
+<select id="cs" class="sel" aria-label="Category"></select>
+<div class="fc" id="fc"><div class="in"><div class="f"><div id="sg"></div><div class="big" id="ko"></div><button class="spk" id="sp1" aria-label="Speak">🔊</button><div class="mu">Tap card to flip</div></div><div class="b"><div class="big" id="en" style="font-size:1.3rem"></div><div class="mu" id="ro"></div><div id="ex" class="ex"></div><button class="spk" id="sp2" aria-label="Speak">🔊</button></div></div></div>
+<div class="ctl"><button class="chip" id="slow">🐢 Slow</button><button class="chip" id="auto">Auto-play</button><button class="chip" id="onlyex">With examples</button><button class="chip on" id="autoex">Auto examples</button></div>
+<p class="mu" id="vs" style="text-align:center;margin:6px 0 0"></p>
+<div class="ctl"><button class="btn" id="pv">←</button><span class="mu" id="ct"></span><button class="btn" id="nx">→</button><button class="btn" id="sh">Shuffle</button></div>
+</section>
+
+<section id="c">
+<div class="tt"><button class="chip on" data-tr="0">General Korean</button><button class="chip" data-tr="1">EPS-TOPIK</button></div>
+<div id="cn" class="mu"></div>
+<div id="cvw"></div>
+</section>
+<section id="q">
+<p class="mu" style="margin-top:0">EPS-TOPIK Reading practice: 960 questions. Pick your answer first. The romanization and English meaning, and the correct answer, appear after you answer.</p>
+<div class="chips" id="qp"></div>
+<div class="chips" id="qp2"></div>
+<div class="qbar"><span>Question <b id="qn"></b> <span class="mu" id="qit"></span></span><span id="qs" class="mu"></span></div>
+<div class="qimg"><canvas id="qc" width="800" height="200"></canvas></div>
+<div id="qa"></div>
+<div class="ctl"><button class="btn" id="qpv">←</button><input class="qgo" id="qg" type="number" min="1" max="960" inputmode="numeric" aria-label="Go to question number"><button class="btn" id="qnx">→</button></div>
+<div class="ctl"><button class="chip" id="qrs">Reset score</button></div>
+<div id="qz"><img id="qzi" alt=""></div>
+</section>
+<section id="sib"></section>
+<section id="sk"></section>
+<section id="kn"></section>
+<section id="s1"></section>
+<section id="s2"></section>
+<section id="m"></section>
+<section id="mr"></section>
+<section id="u"></section>
+<section id="n">
+<p class="mu" style="margin-top:0">EPS-TOPIK Listening practice. Press Listen, then pick your answer. The romanization, English meaning and script appear after you answer.</p>
+<div class="chips" id="lp"></div>
+<div class="chips" id="lp2"></div>
+<div class="qbar"><span>Question <b id="ln"></b> <span class="mu" id="lit"></span></span><span id="lsx" class="mu"></span></div>
+<div class="ctl" style="margin:0 0 8px"><button class="btn" id="lplay" style="font-size:1.05rem;padding:10px 18px">🔊 Listen</button><button class="chip" id="lslow">🐢 Slow</button><button class="chip" id="lauto">Auto-play</button></div>
+<div class="qimg"><canvas id="lc" width="800" height="200"></canvas></div>
+<div id="la"></div>
+<div class="ctl"><button class="btn" id="lpv">←</button><input class="qgo" id="lg" type="number" min="1" max="960" inputmode="numeric" aria-label="Go to question number"><button class="btn" id="lnx">→</button></div>
+<div class="ctl"><button class="chip" id="lrs">Reset score</button></div>
+<div id="lz" class="qzoom"><img id="lzi" alt=""></div>
+</section>
+</main>
+<footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><img alt="" src="icon-192.png"><span>LEARN KOREAN W/ AQI</span></div><span>Basic to pro · EPS-TOPIK preparation</span><button class="back-top" id="btt" type="button">BACK TO TOP ↑</button></div></footer>
+
+
+<script src="app.js?v=1796698017"></script>
+<script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){})})}</script></body>
+</html>
