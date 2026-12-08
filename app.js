@@ -1877,8 +1877,9 @@ function doLogin(){
  var er0=$("aEr");if(er0)er0.classList.remove("ok");
  if(!remote())return doLoginLocal();
  var em=$("aEm").value.trim().toLowerCase(),pw=$("aPw").value,er=$("aEr"),go=$("aGo");er.textContent="";go.disabled=true;loader();
- rcall("salt",{email:em}).then(function(r){return hash(pw,r.salt).then(function(h){return rcall("login",{email:em,hash:h}).then(function(r2){return [r2,r.salt,h]})})})
- .then(function(x){var r2=x[0];go.disabled=false;if(!r2.ok){ldHide(0);er.textContent=r2.err||"Sign-in failed.";return}var u=adopt(r2,x[1],x[2]);startSession(u,$("aRm").checked,r2.token)})
+ var cs=gl("ksalt:"+em),viaSalt=function(){return rcall("salt",{email:em}).then(function(r){return hash(pw,r.salt).then(function(h){return rcall("login",{email:em,hash:h}).then(function(r2){return [r2,r.salt,h]})})})};
+ (cs?hash(pw,cs).then(function(h){return rcall("login",{email:em,hash:h}).then(function(r2){if(r2&&r2.ok)return [r2,cs,h];dl("ksalt:"+em);return /too many|turned off/i.test(r2&&r2.err||"")?[r2,cs,h]:viaSalt()})}):viaSalt())
+ .then(function(x){var r2=x[0];go.disabled=false;if(!r2.ok){ldHide(0);er.textContent=r2.err||"Sign-in failed.";return}sl("ksalt:"+em,x[1]);var u=adopt(r2,x[1],x[2]);startSession(u,$("aRm").checked,r2.token)})
  .catch(function(){go.disabled=false;ldHide(0);er.textContent="We could not reach the server. Check your internet connection and try again. If it keeps failing, reload the page."})}
 function doLoginLocal(net){
  var em=$("aEm").value.trim().toLowerCase(),pw=$("aPw").value,er=$("aEr"),go=$("aGo");
@@ -2423,7 +2424,7 @@ function forgotRemote(prefill){
   if(!em||!$("fgC").value.trim()){er.textContent="Enter your email and the code.";return}
   if(!pwOK(pw)){er.textContent=PW_MSG;return}if(pw!==$("fgP2").value){er.textContent="The two passwords do not match.";return}
   b.disabled=true;var salt=newSalt();
-  hash(pw,salt).then(function(h){return rcall("reset",{email:em,code:$("fgC").value.trim(),salt:salt,hash:h}).then(function(r){b.disabled=false;if(!r.ok){er.textContent=r.err||"That did not work.";return}resetDone(o,em)})}).catch(function(){b.disabled=false;er.textContent="Could not reach the server. Please try again."})}}
+  hash(pw,salt).then(function(h){return rcall("reset",{email:em,code:$("fgC").value.trim(),salt:salt,hash:h}).then(function(r){b.disabled=false;if(!r.ok){er.textContent=r.err||"That did not work.";return}sl("ksalt:"+em,salt);if(r.token&&r.user){o.remove();var u=adopt(r,salt,h);startSession(u,true,r.token);return}resetDone(o,em)})}).catch(function(){b.disabled=false;er.textContent="Could not reach the server. Please try again."})}}
 function forgotModal(prefill){
  if(remote())return forgotRemote(prefill);
  var old=document.querySelector(".upm");if(old)old.remove();
@@ -2542,7 +2543,7 @@ function refresh(){
  }).catch(function(){})}
 var W0=null,obs=[],raf=0;
 function enter(u){
- loader();ldHide(1500);CU=u;window.__cu=u.email;window.__lessonOK=function(k){return !CU||F.lessons(k+1)};try{lessonList(true)}catch(e){}setPolicy();kpTrack();var L=$("accL");if(L)L.hidden=true;document.documentElement.classList.remove("acc-locked");
+ loader();ldHide(250);CU=u;window.__cu=u.email;window.__lessonOK=function(k){return !CU||F.lessons(k+1)};try{lessonList(true)}catch(e){}setPolicy();kpTrack();var L=$("accL");if(L)L.hidden=true;document.documentElement.classList.remove("acc-locked");
  acct();menuInit();SNOW.init();navLock();usersTab();filterCards();marks();watch();renderHome();try{if(tabOK("m")||tabOK("u")||tabOK("mr"))(window.__mtPre||[]).forEach(function(f){setTimeout(f,4000)})}catch(e){}try{(window.__lzPre||[]).forEach(function(f){setTimeout(f,5000)})}catch(e){}
  if(remote()){setTimeout(function(){window.__psyncNow&&window.__psyncNow()},800);payReturn();refresh();if(!window.__kr){window.__kr=setInterval(refresh,45000);document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh()})}}
  var hb=document.querySelector('nav button[data-t="h"]');if(hb){hb.dataset.acc="1";hb.click();delete hb.dataset.acc}
