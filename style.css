@@ -1337,3 +1337,5 @@ html body .kbar button.kbup{min-height:44px;padding:8px 14px;border:1px solid rg
 @media(max-width:600px){#v .fmnav .fmrt{flex:1 1 100%;justify-content:center}}
 
 #v #fmRate{display:none!important}
+
+html:root body .kbar .kbg[hidden]{display:none!important}
