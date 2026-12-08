@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn Korean: setup check</title>
+<script src="config.js"></script>
+<style>
+body{font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#16283c}
+h1{font-size:22px}li{margin:8px 0;list-style:none;padding:10px 12px;border-radius:8px;border:1px solid #d8e2ee}
+.ok{background:#e9f8ef;border-color:#a9dfc0}.bad{background:#fdecea;border-color:#f1b3ad}.wait{background:#f3f6fa}
+b{display:inline-block;min-width:54px}code{background:#eef3f8;padding:1px 5px;border-radius:4px;word-break:break-all}
+button{font:600 15px system-ui;padding:12px 18px;border-radius:10px;border:0;background:#2a7cff;color:#fff;cursor:pointer;margin:10px 0}
+pre{background:#0f2133;color:#d7e8f8;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.hint{display:block;margin-top:4px;color:#5a3b00}
+</style></head><body>
+<h1>Learn Korean: setup check</h1>
+<p>This page tests each link of the chain. Anything red tells you exactly what to fix. Nothing here changes your data.</p>
+<ul id="r"></ul>
+<button id="g">Test "Sign in with Google" now</button>
+<pre id="o" hidden></pre>
+<script>
+var C=window.KCONFIG||{},R=document.getElementById("r"),O=document.getElementById("o");
+function add(state,label,msg,hint){var li=document.createElement("li");li.className=state;li.innerHTML="<b>"+(state=="ok"?"✅ OK":state=="bad"?"❌ FIX":"…")+"</b> "+label+(msg?" — "+msg:"")+((hint&&(state!="ok"||/page address/.test(label)))?"<span class='hint'>👉 "+hint+"</span>":"");R.appendChild(li);return li}
+function post(a,d){var o={a:a};for(var k in d||{})o[k]=d[k];return fetch(C.sheetUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(function(r){return r.text()}).then(function(t){try{return JSON.parse(t)}catch(e){var x=new Error("not-json");x.body=t.slice(0,160);throw x}})}
+async function run(){
+ add("ok","This page address (origin)","<code>"+location.origin+"</code>","This exact text must be in Google Cloud > Credentials > your OAuth client > Authorized JavaScript origins (no path, no trailing slash).");
+ var sheetOK=/^https:\/\/script\.google\.com\/macros\/s\/[^\s"]+\/exec$/.test(C.sheetUrl||"");
+ add(sheetOK?"ok":"bad","config.js: sheetUrl",sheetOK?"set":"missing or wrong","Open config.js on GitHub, paste the Web app link that ends with /exec between the quotes, and commit.");
+ var idOK=/^\d+-[a-z0-9]+\.apps\.googleusercontent\.com$/.test(C.googleClientId||"");
+ add(idOK?"ok":"bad","config.js: googleClientId",idOK?"<code>"+C.googleClientId+"</code>":"missing or wrong","It must look like 1234567890-abc123.apps.googleusercontent.com. Create it in Google Cloud > APIs & Services > Credentials > Create credentials > OAuth client ID > Web application.");
+ if(sheetOK){
+  try{var g=await fetch(C.sheetUrl).then(function(r){return r.text()});var j=JSON.parse(g);add(j.ok?"ok":"bad","Apps Script web app reachable",j.service||"");}
+  catch(e){add("bad","Apps Script web app reachable","it did not return data","Deploy > Manage deployments > edit > Who has access must be 'Anyone', then Deploy a New version.")}
+  try{var s=await post("salt",{email:"check@gmail.com"});add(s.ok?"ok":"bad","Sheet answers requests (sign-in path)",s.ok?"working":JSON.stringify(s))}
+  catch(e){add("bad","Sheet answers requests (sign-in path)","blocked or error","Check the web app is deployed with 'Execute as: Me' and 'Who has access: Anyone'.")}
+  try{var q=await post("google",{at:"invalid-test-token"});
+   if(q.err==="Unknown request.")add("bad","Script has the Google sign-in code","the deployed script is OLD","Paste the newest Code.gs into Apps Script, then Deploy > Manage deployments > pencil > Version: New version > Deploy.");
+   else if(q.err&&/busy or error/.test(q.err))add("bad","Script may call Google","the script crashed","In Apps Script choose the function setup, press Run, allow every permission (including 'connect to an external service'), then deploy a New version.");
+   else add("ok","Script has the Google sign-in code","responds correctly (rejects a fake token as expected)")}
+  catch(e){add("bad","Script has the Google sign-in code","no answer")}
+ }
+ try{await new Promise(function(res,rej){var s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.onload=res;s.onerror=rej;document.head.appendChild(s)});add("ok","Google sign-in library loads","")}
+ catch(e){add("bad","Google sign-in library loads","blocked","An ad blocker, VPN or network may block accounts.google.com. Try another browser or network.")}
+}
+run();
+function log(t){O.hidden=false;O.textContent+=t+"\n"}
+document.getElementById("g").onclick=function(){
+ O.textContent="";log("Origin: "+location.origin);
+ if(!window.google||!google.accounts){log("Google library not loaded yet. Wait a second and press again.");return}
+ try{var tc=google.accounts.oauth2.initTokenClient({client_id:C.googleClientId,scope:"openid email profile",
+  error_callback:function(e){log("Google popup error: "+JSON.stringify(e)+"\n"+(e&&e.type==="popup_failed_to_open"?"-> Your browser blocked the window. Allow pop-ups for this site.":e&&e.type==="popup_closed"?"-> The window was closed before finishing.":"")) },
+  callback:function(r){log("Google replied: "+JSON.stringify(r&&r.error?r:{access_token:r&&r.access_token?"received":"missing"}));
+   if(r&&r.error){log(r.error==="access_denied"?"-> Your Google Cloud app is in 'Testing' mode and this Gmail is not a Test user. Add it under OAuth consent screen > Test users, or Publish the app.":"-> See the error above (invalid_client = wrong Client ID, origin_mismatch = the origin above is not in Authorized JavaScript origins).");return}
+   if(!r||!r.access_token)return;
+   post("google",{at:r.access_token}).then(function(x){log("Sheet replied: "+JSON.stringify(x&&x.ok?{ok:true,user:x.user&&x.user.email,role:x.user&&x.user.role,created:!!x.created}:x));if(x&&!x.ok)log("-> This is the exact message the site would show.")}).catch(function(e){log("Could not reach the sheet: "+e.message+(e.body?" | "+e.body:""))})}});
+  tc.requestAccessToken({prompt:"select_account"})}catch(e){log("Could not start Google: "+e.message)}}
+</script></body></html>
