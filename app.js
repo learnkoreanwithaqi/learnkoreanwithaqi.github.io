@@ -2267,7 +2267,7 @@ function renderHome(){
  rmWire();shWire();try{p1Wire(S);dcWire(S);p4Wire(S);vsWatch();trAuto()}catch(e){}var kg=$("kpGoal");if(kg)kg.onchange=function(){var o=kpGet();o.g=+kg.value||10;o.gt=Date.now();sl(kpKey(),JSON.stringify(o));renderHome()};var g=$("hmGo");if(g)g.onclick=function(){if(lpCont){goTab("l");setTimeout(function(){openLesson(lpNext())},60)}else goTab(last)};var kl=$("kpLes");if(kl)kl.onclick=function(){goTab("l");setTimeout(function(){openLesson(lpNext())},50)};var hu=$("hmUp");if(hu)hu.onclick=function(){upgradeModal()};
  S.querySelectorAll("[data-hm]").forEach(function(b){b.onclick=function(){goTab(b.dataset.hm)}})}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("nav button[data-t]");if(!b||!CU)return;var t=b.dataset.t;
- if(t==="l"){var ls=$("l");if(ls&&!ls.querySelector(".pg"))lessonList(true)}
+ if(t==="l"){var ls=$("l");if(ls&&!ls.querySelector("#lb"))lessonList(true)}
  if(t==="h"){setTimeout(renderHome,0)}else if(t!=="users"&&!b.classList.contains("tlock")&&tabOK(t))sl(LAST,t)},false);
 
 // ---------- upgrade plan
@@ -2748,7 +2748,7 @@ function mergeObj(a,b){var A=a.lp||{},B=b.lp||{},KA=a.kp||{},KB=b.kp||{},o={lp:{
  var ga=+KA.gt||0,gb=+KB.gt||0,gg=gb>ga?KB:KA;o.kp.g=+gg.g||+KA.g||+KB.g||10;o.kp.gt=Math.max(ga,gb);o.ms=msMerge(a.ms,b.ms);var ra=a.rm||{},rb=b.rm||{};o.rm=(+rb.at||0)>(+ra.at||0)?rb:ra;return o}
 function apply(m){var cur=gather(),mm=mergeObj(cur,m);var a=JSON.stringify(cur),b=JSON.stringify(mm);if(a===b)return false;
  sl(lpk(),JSON.stringify(mm.lp));sl(msk(),JSON.stringify(mm.ms||{mc:0,l:[]}));if(mm.rm&&mm.rm.at)sl(rmKey(),JSON.stringify(mm.rm));var k=kpGet();k.d=mm.kp.d;k.t=mm.kp.t;k.g=mm.kp.g;k.gt=mm.kp.gt;sl(kpKey(),JSON.stringify(k));return true}
-function refreshUI(){var sec=document.querySelector("section.show"),ls=$("l");if(ls&&!ls.querySelector(".pg"))lessonList(true);if(sec&&sec.id==="h")renderHome()}
+function refreshUI(){var sec=document.querySelector("section.show"),ls=$("l");if(ls&&!ls.querySelector("#lb"))lessonList(true);if(sec&&sec.id==="h")renderHome()}
 function run(force){if(!remote()||!CU||busy)return Promise.resolve();var t=curTok();if(!t)return Promise.resolve();
  var d=JSON.stringify(gather());if(!force&&d===lastSent&&!dirty)return Promise.resolve();busy=1;dirty=0;
  return rcall("psave",{t:t,data:d,pid:gl(pidk())||""}).then(function(r){busy=0;if(r&&r.ok&&r.data){if(r.pid)sl(pidk(),r.pid);if(r.reset){wipeLocal();apply(r.data);lastSent=JSON.stringify(gather());refreshUI();try{toast("Your study progress was reset by the administrator.")}catch(e){}return}lastSent=d;if(apply(r.data)){lastSent=JSON.stringify(gather());refreshUI()}}}).catch(function(){busy=0})}
