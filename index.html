@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P0Wa4sT20EPrOBQw5+DtG24ichwjCkFB/h998Ab3jag=' 'sha256-4UBGii6Q6DeCRU8ucuT10mzER3HY4VjKb5YgosweEMY=' 'sha256-2swUuvCmrfZB9k3qWgu3VRdX6tu1idW7yQuNHd3ls9E=' 'sha256-gTB7MVik/t8QqpHYuNBXSsWF2eyflDRlSt9liUDDSmo=' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.googleusercontent.com; media-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'">
-<script>(function(){var V="1796820969";window.KVER=V;
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-kOpJDumYDG3eNB+cXbHFnRBksi3aLDNkuEwLwibe1Fk=' 'sha256-4UBGii6Q6DeCRU8ucuT10mzER3HY4VjKb5YgosweEMY=' 'sha256-2swUuvCmrfZB9k3qWgu3VRdX6tu1idW7yQuNHd3ls9E=' 'sha256-gTB7MVik/t8QqpHYuNBXSsWF2eyflDRlSt9liUDDSmo=' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.googleusercontent.com; media-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'">
+<script>(function(){var V="1796826042";window.KVER=V;
 addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__kdp=e});
 try{var u0=new URL(location.href);if(u0.searchParams.has("v")){u0.searchParams.delete("v");history.replaceState(null,"",u0.pathname+u0.search+u0.hash)}}catch(e){}
 function wipe(){return Promise.all([navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister().catch(function(){})}))}):0,window.caches?caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("kn-")!==0}).map(function(k){return caches.delete(k)}))}):0]).catch(function(){})}
@@ -10,26 +10,27 @@ function go(v){wipe().then(function(){var u=new URL(location.href);u.searchParam
 function banner(v){if(document.getElementById("kupd")||!document.body)return;var b=document.createElement("div");b.id="kupd";b.setAttribute("role","status");b.innerHTML="<span>A new version is ready.</span><button type='button'>Update now</button><button type='button' class='kx' aria-label='Later' style='background:transparent;color:#09213a;font-size:20px;padding:0 10px'>×</button>";b.querySelector("button").onclick=function(){go(v)};b.querySelector(".kx").onclick=function(){b.remove()};document.body.appendChild(b)}
 function get(){return fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()})}
 var t0=Date.now(),hid=0;document.addEventListener("visibilitychange",function(){if(document.hidden)hid=Date.now()});
-function busy(){var b=document.querySelector("nav button.on"),t=b&&b.dataset.t;return t==="m"||t==="u"||!!document.getElementById("ktr")}
+var li=Date.now();["pointerdown","keydown","touchstart","scroll"].forEach(function(ev){addEventListener(ev,function(){li=Date.now()},{passive:true,capture:true})});
+function busy(){var b=document.querySelector("nav button.on"),t=b&&b.dataset.t;if(t==="m"||t==="u"||document.getElementById("ktr")||document.querySelector(".kofo"))return true;var v=[].slice.call(document.querySelectorAll("video,audio")).some(function(x){return !x.paused&&!x.ended});try{if(window.speechSynthesis&&speechSynthesis.speaking)return true}catch(e){}var a=document.activeElement;return v||!!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.value)}
 window.kRepair=function(){return wipe().then(function(){var u=new URL(location.href);u.searchParams.delete("reset");u.searchParams.set("v",String(Date.now()));location.replace(u.toString())})};
 if(/[?&]reset=1/.test(location.search))window.kRepair();
-function chk(){if(navigator.onLine===false)return;var away=hid&&Date.now()-hid>60000&&!document.hidden;if(!document.hidden)hid=0;get().then(function(j){if(!j||!j.v||j.v===V)return;var f=document.getElementById("accF");var onLogin=f&&f.offsetParent!==null;var n=+sessionStorage.getItem("kvn_"+j.v)||0,fresh=Date.now()-t0<20000||away;if(n<2&&!busy()&&(onLogin||fresh)){sessionStorage.setItem("kvn_"+j.v,String(n+1));go(j.v)}else banner(j.v)}).catch(function(){})}
+function chk(){if(navigator.onLine===false)return;var away=hid&&Date.now()-hid>60000&&!document.hidden;if(!document.hidden)hid=0;get().then(function(j){if(!j||!j.v||j.v===V)return;var f=document.getElementById("accF");var onLogin=f&&f.offsetParent!==null;var n=+sessionStorage.getItem("kvn_"+j.v)||0,fresh=Date.now()-t0<20000||away||Date.now()-li>90000;if(n<2&&!busy()&&(onLogin||fresh)){sessionStorage.setItem("kvn_"+j.v,String(n+1));go(j.v)}else banner(j.v)}).catch(function(){})}
 window.kUpdate=function(say){say=say||function(){};if(navigator.onLine===false)return say("You are offline. Updates need internet.");say("Checking…");get().then(function(j){if(j&&j.v&&j.v!==V){say("Updating…");go(j.v)}else say("You have the latest version.")}).catch(function(){say("Could not check. Try again when you have a good connection.")})};
-addEventListener("load",function(){chk();setInterval(chk,300000)});document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});addEventListener("focus",chk);addEventListener("online",chk);addEventListener("pageshow",function(e){if(e.persisted)chk()})})();</script>
+addEventListener("load",function(){chk();setInterval(chk,120000)});document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});addEventListener("focus",chk);addEventListener("online",chk);addEventListener("pageshow",function(e){if(e.persisted)chk()})})();</script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
-<script src="config.js?v=1796820969"></script>
+<script src="config.js?v=1796826042"></script>
 
 <script>document.documentElement.classList.add("acc-locked")</script>
 <script>(function(){try{var t=localStorage.getItem("ktheme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Learn Korean: Basic to Pro</title>
-<meta name="description" content="Learn Korean step by step with AQI: Hangul, 55 illustrated lessons, 7,340 flashcards with teacher voice, conversations, 960 EPS-TOPIK exam questions and 100 timed mock tests.">
+<meta name="description" content="Learn Korean step by step with AQI: Hangul, 57 illustrated lessons, 7,340 flashcards with teacher voice, conversations, 960 EPS-TOPIK exam questions and 100 timed mock tests.">
 <meta name="theme-color" content="#0b1e33">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Learn Korean with AQI"><meta property="og:title" content="Learn Korean: Basic to Pro"><meta property="og:description" content="From the first letters to EPS-TOPIK exam practice: lessons, flashcards, conversations and mock tests.">
 <meta property="og:image" content="https://learnkoreanwithaqi.github.io/icon-512.png"><meta property="og:url" content="https://learnkoreanwithaqi.github.io/"><meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230b1e33'/%3E%3Ctext x='32' y='43' font-size='32' font-weight='700' text-anchor='middle' fill='%237fb8ee' font-family='Malgun Gothic,Apple SD Gothic Neo,sans-serif'%3E%ED%95%9C%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=1796820969">
+<link rel="stylesheet" href="style.css?v=1796826042">
 </head>
 <body>
 <main>
@@ -55,7 +56,7 @@ addEventListener("load",function(){chk();setInterval(chk,300000)});document.addE
 <h2>Learn Korean <span>step by step.</span></h2>
 <p class="hero-lead">From the first letters to <strong>EPS-TOPIK exam practice</strong>. Study 57 lessons, drill flashcards, practise conversations, take timed mock tests, and prepare for your skill test and interview.</p>
 <div class="hero-actions"><button class="hbtn p" data-go="l">Start lessons <span aria-hidden="true">↗</span></button><button class="hbtn s" data-go="m">Take a mock test</button></div>
-<div class="hero-facts"><div><strong>55</strong><span>lessons</span></div><div><strong>7,340</strong><span>flashcards</span></div><div><strong>960</strong><span>exam questions</span></div><div><strong>100</strong><span>mock tests</span></div><div class="hf-tools"><div class="hf-go" data-go="s1" role="button" tabindex="0"><strong>Book 1 &amp; 2</strong><span>summary</span></div><div class="hf-go" data-go="sib" role="button" tabindex="0"><strong>Self Intro</strong><span>builder</span></div><div class="hf-go" data-go="sk" role="button" tabindex="0"><strong>Skill</strong><span>test</span></div></div></div></div>
+<div class="hero-facts"><div><strong>57</strong><span>lessons</span></div><div><strong>7,340</strong><span>flashcards</span></div><div><strong>960</strong><span>exam questions</span></div><div><strong>100</strong><span>mock tests</span></div><div class="hf-tools"><div class="hf-go" data-go="s1" role="button" tabindex="0"><strong>Book 1 &amp; 2</strong><span>summary</span></div><div class="hf-go" data-go="sib" role="button" tabindex="0"><strong>Self Intro</strong><span>builder</span></div><div class="hf-go" data-go="sk" role="button" tabindex="0"><strong>Skill</strong><span>test</span></div></div></div></div>
 <div class="hero-visual" aria-hidden="true"><div class="visual-card"><div class="window-bar"><i></i><i></i><i></i><span>hangul_basics</span></div><div class="terminal-content">
 <p><span class="code-muted">01</span> <span class="code-blue">안녕하세요</span> = hello</p>
 <p><span class="code-muted">02</span> <span class="code-blue">감사합니다</span> = thank you</p>
@@ -118,6 +119,6 @@ addEventListener("load",function(){chk();setInterval(chk,300000)});document.addE
 <footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><img alt="" src="icon-192.png"><span>LEARN KOREAN W/ AQI</span></div><span>Basic to pro · EPS-TOPIK preparation</span><button class="back-top" id="btt" type="button">BACK TO TOP ↑</button></div></footer>
 
 
-<script src="app.js?v=1796820969"></script>
+<script src="app.js?v=1796826042"></script>
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){})})}</script></body>
 </html>
