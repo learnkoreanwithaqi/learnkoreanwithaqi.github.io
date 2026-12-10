@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-kOpJDumYDG3eNB+cXbHFnRBksi3aLDNkuEwLwibe1Fk=' 'sha256-4UBGii6Q6DeCRU8ucuT10mzER3HY4VjKb5YgosweEMY=' 'sha256-2swUuvCmrfZB9k3qWgu3VRdX6tu1idW7yQuNHd3ls9E=' 'sha256-gTB7MVik/t8QqpHYuNBXSsWF2eyflDRlSt9liUDDSmo=' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.googleusercontent.com; media-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'">
-<script>(function(){var V="1796826042";window.KVER=V;
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-91DbyZu6kKx4HBgMzXzBYEnsPs1ycF8qHu05SXPzWVc=' 'sha256-4UBGii6Q6DeCRU8ucuT10mzER3HY4VjKb5YgosweEMY=' 'sha256-2swUuvCmrfZB9k3qWgu3VRdX6tu1idW7yQuNHd3ls9E=' 'sha256-gTB7MVik/t8QqpHYuNBXSsWF2eyflDRlSt9liUDDSmo=' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.googleusercontent.com; media-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'">
+<script>(function(){var V="1796829155";window.KVER=V;
 addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__kdp=e});
 try{var u0=new URL(location.href);if(u0.searchParams.has("v")){u0.searchParams.delete("v");history.replaceState(null,"",u0.pathname+u0.search+u0.hash)}}catch(e){}
 function wipe(){return Promise.all([navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister().catch(function(){})}))}):0,window.caches?caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("kn-")!==0}).map(function(k){return caches.delete(k)}))}):0]).catch(function(){})}
@@ -18,7 +18,7 @@ function chk(){if(navigator.onLine===false)return;var away=hid&&Date.now()-hid>6
 window.kUpdate=function(say){say=say||function(){};if(navigator.onLine===false)return say("You are offline. Updates need internet.");say("Checking…");get().then(function(j){if(j&&j.v&&j.v!==V){say("Updating…");go(j.v)}else say("You have the latest version.")}).catch(function(){say("Could not check. Try again when you have a good connection.")})};
 addEventListener("load",function(){chk();setInterval(chk,120000)});document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});addEventListener("focus",chk);addEventListener("online",chk);addEventListener("pageshow",function(e){if(e.persisted)chk()})})();</script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
-<script src="config.js?v=1796826042"></script>
+<script src="config.js?v=1796829155"></script>
 
 <script>document.documentElement.classList.add("acc-locked")</script>
 <script>(function(){try{var t=localStorage.getItem("ktheme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
@@ -30,7 +30,7 @@ addEventListener("load",function(){chk();setInterval(chk,120000)});document.addE
 <meta property="og:type" content="website"><meta property="og:site_name" content="Learn Korean with AQI"><meta property="og:title" content="Learn Korean: Basic to Pro"><meta property="og:description" content="From the first letters to EPS-TOPIK exam practice: lessons, flashcards, conversations and mock tests.">
 <meta property="og:image" content="https://learnkoreanwithaqi.github.io/icon-512.png"><meta property="og:url" content="https://learnkoreanwithaqi.github.io/"><meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230b1e33'/%3E%3Ctext x='32' y='43' font-size='32' font-weight='700' text-anchor='middle' fill='%237fb8ee' font-family='Malgun Gothic,Apple SD Gothic Neo,sans-serif'%3E%ED%95%9C%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=1796826042">
+<link rel="stylesheet" href="style.css?v=1796829155">
 </head>
 <body>
 <main>
@@ -119,6 +119,6 @@ addEventListener("load",function(){chk();setInterval(chk,120000)});document.addE
 <footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><img alt="" src="icon-192.png"><span>LEARN KOREAN W/ AQI</span></div><span>Basic to pro · EPS-TOPIK preparation</span><button class="back-top" id="btt" type="button">BACK TO TOP ↑</button></div></footer>
 
 
-<script src="app.js?v=1796826042"></script>
+<script src="app.js?v=1796829155"></script>
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){})})}</script></body>
 </html>

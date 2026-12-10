@@ -1370,3 +1370,6 @@ html:root body .kvid .kvfs{font:600 13px inherit;padding:5px 10px;border-radius:
 @media (max-width:600px){html:root body .kvid{padding:8px;margin:10px -4px 14px}html:root body .kvid video{width:100%;height:auto;max-height:82vh}html:root body .kvid .kvh{font-size:14px}}
 @media (orientation:landscape) and (max-height:500px){html:root body .kvid video{height:88vh}}
 html:root body .kvid video:fullscreen{width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+.kof .kowhy{margin:6px 0 8px;font-size:12.5px;line-height:1.45;color:#fde68a;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);border-radius:8px;padding:6px 9px;word-break:break-word}
+html[data-theme=light] .kof .kowhy{color:#92400e;background:#fffbeb}
+.upmn .upqr{display:block;margin:10px 0 6px;width:220px;max-width:70vw;height:auto;background:#fff;padding:8px;border-radius:12px;border:1px solid #cbd5e1}
