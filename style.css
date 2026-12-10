@@ -1373,3 +1373,7 @@ html:root body .kvid video:fullscreen{width:100%;height:100%;aspect-ratio:auto;o
 .kof .kowhy{margin:6px 0 8px;font-size:12.5px;line-height:1.45;color:#fde68a;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);border-radius:8px;padding:6px 9px;word-break:break-word}
 html[data-theme=light] .kof .kowhy{color:#92400e;background:#fffbeb}
 .upmn .upqr{display:block;margin:10px 0 6px;width:220px;max-width:70vw;height:auto;background:#fff;padding:8px;border-radius:12px;border:1px solid #cbd5e1}
+/* while the plan is being checked with the server, tabs wait (no lock icons) */
+html.kver nav button.tlock::after{content:"";margin:0}
+html:root.kver body nav button.tlock{border-style:solid!important;opacity:.5;cursor:progress}
+html.kver .hmg{opacity:.5;pointer-events:none}

@@ -1721,7 +1721,9 @@ function polOf(u){if(u.super)return fullPol();var r=clone(DB.roles[u.role]||DB.r
 var CU=null,P=null,F={};
 function setPolicy(){P=polOf(CU);
  F={lessons:rng(P.lessons),lv:rng(P.fc_levels),cat:rng(P.fc_cats),conv:rng(P.conv),q:maxOf(P.q,960),n:maxOf(P.n,960),m:rng(P.m),u:rng(P.u)};try{swTok()}catch(e){}setTimeout(function(){try{kSync(1)}catch(e){}},4000)}
-function tabOK(t){if(t==="h")return !!CU;if(t==="users")return !!(CU&&CU.super);if(CU&&CU.super)return true;return !!(P&&P.tabs.indexOf(t)>-1)}
+var VER=true,VERt=0;
+function verDone(){if(VER)return;VER=true;clearTimeout(VERt);document.documentElement.classList.remove("kver");try{setPolicy();navLock();filterCards();marks();acct();renderHome();if(window.refreshUI)refreshUI()}catch(e){}}
+function tabOK(t){if(t==="h")return !!CU;if(!VER)return false;if(t==="users")return !!(CU&&CU.super);if(CU&&CU.super)return true;return !!(P&&P.tabs.indexOf(t)>-1)}
 window.ACC={remote:function(){return remote()},max:function(k){return F[k]||0},user:function(){return CU},tab:function(t){return tabOK(t)}};
 // ---------- private (paid) files: served by the Google Sheet script after a plan check ----------
 function privKey(u){var m=String(u||"").match(/(?:^|\/)priv\/([^?#]+)/);return m?decodeURIComponent(m[1]):null}
@@ -2596,12 +2598,13 @@ function refresh(){
   if(!r.ok){if(r.auth){dl("kacc_s");location.reload()}return}
   var su=r.user,sig=function(){return JSON.stringify([CU.role,CU.active,CU.super,CU.over,CU.name,CU.until,DB.roles])},before=sig(),oldRole=CU.role;
   CU.role=su.role;CU.until=su.until||0;CU.name=su.name;CU.over=su.over||null;CU.super=!!su.super;CU.admin=CU.super;CU.active=su.active!==false;if(r.roles)DB.roles=r.roles;
+  if(!VER){save();verDone();return}
   if(sig()!==before){save();setPolicy();navLock();filterCards();marks();acct();renderHome();
    if(CU.role!==oldRole)toast(RANK[CU.role]>RANK[oldRole]?"🎉 Your plan was upgraded to "+CU.role+"!":"Your plan is now "+CU.role+".");else toast("Your access was updated.")}
  }).catch(function(){})}
 var W0=null,obs=[],raf=0;
 function enter(u){
- loader();ldHide(250);CU=u;window.__cu=u.email;window.__lessonOK=function(k){return !CU||F.lessons(k+1)};try{lessonList(true)}catch(e){}setPolicy();kpTrack();var L=$("accL");if(L)L.hidden=true;document.documentElement.classList.remove("acc-locked");
+ loader();ldHide(250);CU=u;window.__cu=u.email;if(remote()){VER=false;document.documentElement.classList.add("kver");clearTimeout(VERt);VERt=setTimeout(function(){if(!navigator.onLine||!VER)verDone()},navigator.onLine===false?300:9000)}window.__lessonOK=function(k){return !CU||F.lessons(k+1)};try{lessonList(true)}catch(e){}setPolicy();kpTrack();var L=$("accL");if(L)L.hidden=true;document.documentElement.classList.remove("acc-locked");
  acct();menuInit();SNOW.init();navLock();usersTab();filterCards();marks();watch();renderHome();try{if(tabOK("m")||tabOK("u")||tabOK("mr"))(window.__mtPre||[]).forEach(function(f){setTimeout(f,4000)})}catch(e){}try{(window.__lzPre||[]).forEach(function(f){setTimeout(f,5000)})}catch(e){}
  if(remote()){setTimeout(function(){window.__psyncNow&&window.__psyncNow()},800);payReturn();refresh();if(!window.__kr){window.__kr=setInterval(refresh,45000);document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh()})}}
  var hb=document.querySelector('nav button[data-t="h"]');if(hb){hb.dataset.acc="1";hb.click();delete hb.dataset.acc}
@@ -2629,6 +2632,7 @@ function watch(){if(obs.length)return;["l","c","m","u","qp","qp2","lp","lp2","lv
 document.addEventListener("click",function(e){
  if(!CU)return;var t=e.target;if(!t||!t.closest)return;
  var nb=t.closest("nav button[data-t]");
+ if(!VER&&(nb&&nb.dataset.t!=="h"||t.closest(".kbi,.hmc,[data-hm]"))){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();toast("Checking your plan… one moment.");return}
  if(nb&&nb.classList.contains("tlock")){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();deny(nb.textContent.replace(/^\s*🔒\s*/,"").trim(),nb.dataset.t);return}
  var a=t.closest(".alock");if(a){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();deny(a.closest("#l")?"This lesson":a.closest("#cvw")?"This conversation topic":a.closest("#m")||a.closest("#u")?"This mock test":"These questions")}
 },true);
