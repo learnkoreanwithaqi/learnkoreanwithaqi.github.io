@@ -1725,7 +1725,7 @@ function setPolicy(){P=polOf(CU);
  F={lessons:rng(P.lessons),lv:rng(P.fc_levels),cat:rng(P.fc_cats),conv:rng(P.conv),q:maxOf(P.q,960),n:maxOf(P.n,960),m:rng(P.m),u:rng(P.u)};var _al=rng(P.audio_l==null?"all":P.audio_l),_vl=rng(P.video_l==null?"all":P.video_l);F.audio=function(k){return CU.super||(!!P.audio&&F.lessons(k)&&_al(k))};F.video=function(k){return CU.super||(!!P.video&&F.lessons(k)&&_vl(k))};try{swTok()}catch(e){}setTimeout(function(){try{kSync(1)}catch(e){}},4000)}
 var VER=true,VERt=0;
 function verDone(){if(VER)return;VER=true;clearTimeout(VERt);document.documentElement.classList.remove("kver");try{setPolicy();navLock();filterCards();marks();acct();renderHome();classTabs();if(window.refreshUI)refreshUI()}catch(e){}}
-function tabOK(t){if(t==="h")return !!CU;if(!VER)return false;if(t==="cls")return !!CU&&(remote()||!!CU.super);if(t==="tch")return !!(CU&&(CU.teacher||CU.super));if(t==="users")return !!(CU&&CU.super);if(CU&&CU.super)return true;return !!(P&&P.tabs.indexOf(t)>-1)}
+function tabOK(t){if(t==="h")return !!CU;if(t==="cls")return !!CU&&(remote()||!!CU.super);if(t==="tch")return !!(CU&&(CU.teacher||CU.super));if(!VER)return false;if(t==="users")return !!(CU&&CU.super);if(CU&&CU.super)return true;return !!(P&&P.tabs.indexOf(t)>-1)}
 window.ACC={remote:function(){return remote()},max:function(k){return F[k]||0},user:function(){return CU},tab:function(t){return tabOK(t)}};
 // ---------- private (paid) files: served by the Google Sheet script after a plan check ----------
 function privKey(u){var m=String(u||"").match(/(?:^|\/)priv\/([^?#]+)/);return m?decodeURIComponent(m[1]):null}
@@ -1972,7 +1972,7 @@ function doRegister(){
   var tok=JSON.stringify({e:u.email,h:u.hash.slice(0,20)});sl(SES,tok);go.disabled=false;enter(u)
  }).catch(function(e){go.disabled=false;er.textContent=e&&e.message==="nocrypto"?"This browser cannot create accounts (secure connection needed).":"Could not create the account. Please try again."})}
 function resume(){var t=gs(SES)||gl(SES);if(!t)return null;try{var o=JSON.parse(t);if(remote()&&!o.t){dl(SES);try{sessionStorage.removeItem(SES)}catch(e){}return null}var u=DB.users.filter(function(x){return x.email===o.e})[0];if(u&&u.active&&u.hash.slice(0,20)===o.h)return u}catch(e){}return null}
-function logout(){dl(SES);var t0=CU;CU=null;try{swTok()}catch(e){}CU=t0;privPurge().then(function(){location.reload()},function(){location.reload()})}
+function logout(){dl(SES);try{localStorage.removeItem("kverOK")}catch(e){}var t0=CU;CU=null;try{swTok()}catch(e){}CU=t0;privPurge().then(function(){location.reload()},function(){location.reload()})}
 
 // ---------- Home dashboard
 var DESC={l:["📖","Lessons","55 illustrated lessons, from Hangul to everyday grammar"],v:["🗂️","Flashcards","7,340 words with teacher voice and search"],c:["💬","Conversation","Everyday and EPS-TOPIK dialogues to practise speaking"],s1:["📘","EPS-TOPIK Book 1","Book 1 summary and key points"],s2:["📗","EPS-TOPIK Book 2","Book 2 summary and key points"],q:["👀","960 Reading","Reading questions with answers"],n:["🎧","960 Listening","Listening questions with audio"],m:["📝","CBT Mock Test","Timed computer-based mock tests"],u:["🖥️","UBT Mock Test","Timed ubt-style mock tests"],mr:["📊","Mock Test Results","Your scores and history"],sib:["🙋","Self Introduction","Build and practise your self introduction"],sk:["🛠️","Skill Test","Practise for the skill test interview"],kn:["✍️","Your Korean Name","Turn your name into Korean"],users:["🔐","Users","Manage accounts and access"]};
@@ -2601,13 +2601,14 @@ function refresh(){
   if(!r.ok){if(r.auth){dl("kacc_s");location.reload()}return}
   var su=r.user,sig=function(){return JSON.stringify([CU.role,CU.active,CU.super,CU.over,CU.name,CU.until,DB.roles,CU.teacher,CU.grant])},before=sig(),oldRole=CU.role;
   CU.role=su.role;CU.until=su.until||0;CU.name=su.name;CU.over=su.over||null;CU.super=!!su.super;CU.admin=CU.super;CU.active=su.active!==false;if(r.roles)DB.roles=r.roles;CU.teacher=su.teacher||null;CU.grant=su.grant||null;CU.canTeach=!!su.canTeach;try{classTabs()}catch(e){}
+  try{localStorage.setItem("kverOK",JSON.stringify({e:CU.email,t:Date.now()}))}catch(e){}
   if(!VER){save();verDone();return}
   if(sig()!==before){save();setPolicy();navLock();filterCards();marks();acct();renderHome();
    if(CU.role!==oldRole)toast(RANK[CU.role]>RANK[oldRole]?"🎉 Your plan was upgraded to "+CU.role+"!":"Your plan is now "+CU.role+".");else toast("Your access was updated.")}
  }).catch(function(){})}
 var W0=null,obs=[],raf=0;
 function enter(u){
- loader();ldHide(250);CU=u;window.__cu=u.email;if(remote()){VER=false;document.documentElement.classList.add("kver");clearTimeout(VERt);VERt=setTimeout(function(){if(!navigator.onLine||!VER)verDone()},navigator.onLine===false?300:9000)}window.__lessonOK=function(k){return !CU||F.lessons(k+1)};window.__audioOK=function(k){return !CU||(F.audio?F.audio(k+1):true)};try{lessonList(true)}catch(e){}setPolicy();kpTrack();var L=$("accL");if(L)L.hidden=true;document.documentElement.classList.remove("acc-locked");
+ loader();ldHide(250);CU=u;window.__cu=u.email;var vk=null;try{vk=JSON.parse(localStorage.getItem("kverOK")||"null")}catch(e){}var vRecent=!!(vk&&vk.e===u.email&&Date.now()-vk.t<9e5);if(remote()&&!vRecent){VER=false;document.documentElement.classList.add("kver");clearTimeout(VERt);VERt=setTimeout(function(){if(!navigator.onLine||!VER)verDone()},navigator.onLine===false?300:9000)}window.__lessonOK=function(k){return !CU||F.lessons(k+1)};window.__audioOK=function(k){return !CU||(F.audio?F.audio(k+1):true)};try{lessonList(true)}catch(e){}setPolicy();kpTrack();var L=$("accL");if(L)L.hidden=true;document.documentElement.classList.remove("acc-locked");
  acct();menuInit();SNOW.init();navLock();usersTab();try{classTabs()}catch(e){}filterCards();marks();watch();renderHome();try{if(tabOK("m")||tabOK("u")||tabOK("mr"))(window.__mtPre||[]).forEach(function(f){setTimeout(f,4000)})}catch(e){}try{(window.__lzPre||[]).forEach(function(f){setTimeout(f,5000)})}catch(e){}
  if(remote()){setTimeout(function(){window.__psyncNow&&window.__psyncNow()},800);payReturn();refresh();if(!window.__kr){window.__kr=setInterval(refresh,45000);document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh()})}}
  var hb=document.querySelector('nav button[data-t="h"]');if(hb){hb.dataset.acc="1";hb.click();delete hb.dataset.acc}
@@ -2656,7 +2657,7 @@ function clsBtn(id,label,ico){var nav=document.querySelector("nav"),b=nav.queryS
   b.addEventListener("click",function(e){if(!tabOK(id))return;document.querySelectorAll("nav button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");document.querySelectorAll("section").forEach(function(x){x.classList.remove("show")});clsSec(id).classList.add("show");try{speechSynthesis.cancel()}catch(e2){}window.scrollTo(0,0);if(id==="cls")clsLoad();else tchLoad()})}
  return b}
 function clsSec(id){var s=$(id);if(!s){s=document.createElement("section");s.id=id;s.className="clsx";document.querySelector("main").appendChild(s)}return s}
-function classTabs(){if(!CU)return;var on=VER&&(remote()||!!CU.super);if(!remote()&&CU.super&&!CU.teacher)CU.teacher={code:"K7QX2M",plus:false,preview:true};
+function classTabs(){if(!CU)return;var on=remote()||!!CU.super;if(!remote()&&CU.super&&!CU.teacher)CU.teacher={code:"K7QX2M",plus:false,preview:true};
  var a=clsBtn("cls","My class","🎒"),b=clsBtn("tch","Teacher","🧑‍🏫");a.hidden=!on;b.hidden=!(on&&(CU.teacher||CU.super));[a,b].forEach(function(x){x.classList.remove("tlock");x.setAttribute("aria-disabled","false")});
  var g=document.querySelector('#kbar .kbg[data-ts="cls,tch"]');if(g)g.hidden=!on;if(window.__kbCls)setTimeout(window.__kbCls,0)}
 function cE(m){return "<p class='cerr' role='alert'>"+esc(m)+"</p>"}
@@ -2784,7 +2785,7 @@ function watch(){if(obs.length)return;["l","c","m","u","qp","qp2","lp","lp2","lv
 document.addEventListener("click",function(e){
  if(!CU)return;var t=e.target;if(!t||!t.closest)return;
  var nb=t.closest("nav button[data-t]");
- if(!VER&&(nb&&nb.dataset.t!=="h"||t.closest(".kbi,.hmc,[data-hm]"))){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();toast("Checking your plan… one moment.");return}
+ if(!VER&&(nb&&["h","cls","tch"].indexOf(nb.dataset.t)<0||t.closest(".kbi,.hmc,[data-hm]"))){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();toast("Checking your plan… one moment.");return}
  if(nb&&nb.classList.contains("tlock")){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();deny(nb.textContent.replace(/^\s*🔒\s*/,"").trim(),nb.dataset.t);return}
  var a=t.closest(".alock");if(a){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();deny(a.closest("#l")?"This lesson":a.closest("#cvw")?"This conversation topic":a.closest("#m")||a.closest("#u")?"This mock test":"These questions")}
 },true);
