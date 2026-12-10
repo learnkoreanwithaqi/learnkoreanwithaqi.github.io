@@ -366,7 +366,7 @@ g("qa").onclick=function(e){
  var b=e.target.closest("button");if(!b||b.disabled)return;
  var s=+b.parentNode.dataset.s,o=+b.dataset.o,key=qn+"-"+s;
  if(qd[key])return;
- qd[key]=[o==QA[qn-1][s]?1:0,o];show(qn);
+ qd[key]=[o==QA[qn-1][s]?1:0,o];show(qn);try{window.kAsgAns&&kAsgAns("q",qn,qd,QA)}catch(_){}
 };
 g("qpv").onclick=function(){show(qn-1)};g("qnx").onclick=function(){show(qn+1)};
 function qjump(){var v=parseInt(g("qg").value,10);if(v){g("qg").blur();show(v)}}
@@ -374,6 +374,7 @@ g("qg").onkeydown=function(e){if(e.key=="Enter")qjump()};g("qg").onchange=functi
 g("qrs").onclick=function(){var st=setStart(qn),en=Math.min(st+39,QP[secOf(qn)][2]);for(var i=st;i<=en;i++){delete qd[i+"-0"];delete qd[i+"-1"]}show(st)};
 g("qc").onclick=function(){g("qzi").src=g("qc").toDataURL("image/png");g("qz").classList.add("show")};
 g("qz").onclick=function(){g("qz").classList.remove("show")};
+(function(){function mv(){["qz","lz"].forEach(function(i){var e=g(i);if(e&&e.parentNode!==document.body)document.body.appendChild(e)})}if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",mv);else setTimeout(mv,0)})();
 document.addEventListener("keydown",function(e){
  if(!g("q").classList.contains("show")||e.target.tagName=="INPUT")return;
  if(e.key=="ArrowRight")show(qn+1);else if(e.key=="ArrowLeft")show(qn-1);
@@ -482,7 +483,7 @@ g("la").onclick=function(e){
  var b=e.target.closest("button");if(!b||b.disabled)return;
  var s=+b.parentNode.dataset.s,o=+b.dataset.o,key=qn+"-"+s;
  if(qd[key])return;
- qd[key]=[o==ansOf(qn,s)?1:0,o];show(qn,true);
+ qd[key]=[o==ansOf(qn,s)?1:0,o];show(qn,true);try{window.kAsgAns&&kAsgAns("n",qn,qd,QA)}catch(_){}
 };
 g("lplay").onclick=play;
 g("lslow").onclick=function(){lsl=!lsl;this.classList.toggle("on",lsl)};
@@ -2628,13 +2629,15 @@ function cdemo(){if(CDEMO)return CDEMO;var d=new Date(),day=function(n){var x=ne
 function cdemoFor(a,em){var D=cdemo(),st=D.students.filter(function(x){return x.email===em})[0];return a.target==="all"||a.target==="s:"+em||(st&&a.target==="room:"+st.room)}
 function clsCall(a,o){if(remote())return rcall(a,o);var D=cdemo(),R=function(x){return Promise.resolve(x)},me="ana@example.com";
  var acc=function(){return D.students.filter(function(x){return x.status==="accepted"})};
- if(a==="tdash")return R({ok:true,code:D.code,plus:D.plus,limit:D.plus?0:10,rooms:D.rooms,price:{PHP:290,USD:5},students:D.students.filter(function(x){return x.status!=="removed"&&x.status!=="declined"}),
+ D.files=D.files||[{id:"pf1",name:"Week 1 vocabulary.pdf",size:2516582}];var used=D.files.reduce(function(t,f){return t+f.size},0);
+ if(a==="tfdel"){D.files=D.files.filter(function(f){return f.id!==o.id});D.assigns=D.assigns.filter(function(x){return !(x.type==="pdf"&&x.spec.f===o.id)});used=D.files.reduce(function(t,f){return t+f.size},0);return R({ok:true,files:D.files,used:used,cap:52428800})}
+ if(a==="tdash")return R({ok:true,files:D.files,used:used,cap:52428800,code:D.code,plus:D.plus,limit:D.plus?0:10,rooms:D.rooms,price:{PHP:290,USD:5},students:D.students.filter(function(x){return x.status!=="removed"&&x.status!=="declined"}),
   assigns:D.assigns.map(function(x){var dn={};acc().forEach(function(s){if(cdemoFor(x,s.email))dn[s.email]=x.done[s.email]||false});return {id:x.id,target:x.target,type:x.type,kind:x.kind,title:x.title,spec:x.spec,due:x.due,created:x.created,done:dn}})});
  if(a==="tdecide"){var s=D.students.filter(function(x){return x.email===o.email})[0];if(!s)return R({ok:false,err:"Not found."});
   if(o.op==="accept"&&!D.plus&&acc().length>=10)return R({ok:false,err:"You have 10 students, the free limit. Get Teacher Plus for unlimited students."});
   if(o.op==="accept"||o.op==="move"){s.status="accepted";s.room=o.room||D.rooms[0];if(!s.prog)s.prog={done:0,min7:0,last:"",mocks:[]}}else s.status=o.op==="decline"?"declined":"removed";return R({ok:true})}
  if(a==="trooms"){D.rooms=o.rooms.slice(0,20);D.students.forEach(function(x){if(x.status==="accepted"&&D.rooms.indexOf(x.room)<0)x.room=D.rooms[0]});return R({ok:true,rooms:D.rooms})}
- if(a==="tassign"){var w=o.w,sp=w.spec||{};if(w.type==="quiz"&&!(sp.qs||[]).length)return R({ok:false,err:"Add at least one question."});
+ if(a==="tassign"){var w=o.w,sp=w.spec||{};if(w.type==="pdf"){var ff=D.files.filter(function(f){return f.id===sp.f})[0];if(!ff)return R({ok:false,err:"Choose a PDF file."});sp={f:ff.id,name:ff.name,size:ff.size};w.title=w.title||ff.name.replace(/\.pdf$/i,"")}if(w.type==="quiz"&&!(sp.qs||[]).length)return R({ok:false,err:"Add at least one question."});
   var t=w.title||(w.type==="lesson"?"Lesson "+sp.n:w.type==="q"?"Reading "+sp.from+"–"+sp.to:w.type==="n"?"Listening "+sp.from+"–"+sp.to:w.type==="quiz"?"Quiz":w.type.toUpperCase()+" mock test "+sp.n);
   D.assigns.push({id:"d"+Date.now(),target:w.target,type:w.type,kind:w.kind,title:t,spec:sp,due:w.due||"",created:new Date().toISOString(),done:{}});return R({ok:true})}
  if(a==="tunassign"){D.assigns=D.assigns.filter(function(x){return x.id!==o.id});return R({ok:true})}
@@ -2648,7 +2651,7 @@ function clsCall(a,o){if(remote())return rcall(a,o);var D=cdemo(),R=function(x){
   out.assigns=D.assigns.filter(function(x){return cdemoFor(x,me)}).map(function(x){return {id:x.id,type:x.type,kind:x.kind,title:x.title,spec:x.type==="quiz"?{qs:x.spec.qs.map(function(q){return {q:q.q,o:q.o}})}:x.spec,due:x.due,created:x.created,done:D.mydone[x.id]||null}}).reverse();return R(out)}
  if(a==="ssubmit"){var x=D.assigns.filter(function(y){return y.id===o.id})[0];if(!x)return R({ok:false,err:"Not found."});var sc=1,tt=1,cor=null;
   if(x.type==="quiz"){tt=x.spec.qs.length;sc=0;x.spec.qs.forEach(function(q,i){if(+o.answers[i]===q.a)sc++});cor=x.spec.qs.map(function(q){return q.a})}
-  D.mydone[x.id]={score:sc,total:tt};x.done[me]={score:sc,total:tt};return R({ok:true,score:sc,total:tt,correct:cor})}
+  if((x.type==="q"||x.type==="n")&&o.total){tt=Math.max(1,Math.round(+o.total));sc=Math.min(tt,Math.max(0,Math.round(+o.score||0)))}D.mydone[x.id]={score:sc,total:tt};x.done[me]={score:sc,total:tt};return R({ok:true,score:sc,total:tt,correct:cor})}
  return R({ok:false,err:"Not available in the preview."})}
 // ---------- classes: students join a teacher; teachers give work ----------
 var CLS={d:null,t:null,busy:0};
@@ -2662,7 +2665,8 @@ function classTabs(){if(!CU)return;var on=remote()||!!CU.super;if(!remote()&&CU.
  var g=document.querySelector('#kbar .kbg[data-ts="cls,tch"]');if(g)g.hidden=!on;if(window.__kbCls)setTimeout(window.__kbCls,0)}
 function cE(m){return "<p class='cerr' role='alert'>"+esc(m)+"</p>"}
 function kindName(k){return k==="homework"?"Homework":k==="mock"?"Mock test":"Seatwork"}
-function typeText(a){var s=a.spec||{};return a.type==="lesson"?"Lesson "+s.n:a.type==="q"?"Reading questions "+s.from+"–"+s.to:a.type==="n"?"Listening questions "+s.from+"–"+s.to:a.type==="cbt"?"CBT mock test "+s.n:a.type==="ubt"?"UBT mock test "+s.n:"Quiz · "+((s.qs||[]).length||s.n||0)+" questions"}
+function typeText(a){var s=a.spec||{};return a.type==="lesson"?"Lesson "+s.n:a.type==="q"?"Reading questions "+s.from+"–"+s.to:a.type==="n"?"Listening questions "+s.from+"–"+s.to:a.type==="cbt"?"CBT mock test "+s.n:a.type==="ubt"?"UBT mock test "+s.n:a.type==="pdf"?"PDF · "+(s.name||"file")+(s.size?" ("+mbs(s.size)+")":""):"Quiz · "+((s.qs||[]).length||s.n||0)+" questions"}
+function mbs(b){return b>=1048576?(Math.round(b/104857.6)/10)+" MB":Math.max(1,Math.round(b/1024))+" KB"}
 function dueText(d){if(!d)return "";var t=Date.parse(d+"T23:59:59"),late=t<Date.now();return "<span class='cdue"+(late?" late":"")+"'>Due "+esc(new Date(d+"T12:00:00").toLocaleDateString("en",{month:"short",day:"numeric"}))+"</span>"}
 
 /* ===== live updates: a tiny version number per person changes when their class changes ===== */
@@ -2676,8 +2680,8 @@ function cvStart(){if(window.__cvI||!remote())return;window.__cvI=setInterval(cv
 function clsBadge(){var n=(CU&&CU.teacher&&+CU.teacher.pend)||0,b=document.querySelector('nav button[data-t="tch"]');if(b)b.dataset.n=n||"";
  var g=document.querySelector('#kbar .kbg[data-ts="cls,tch"] .kbt');if(g){if(n)g.dataset.n=n;else delete g.dataset.n}}
 /* ===== student side ===== */
-function clsLoad(){var S=clsSec("cls");if(!CLS.d)S.innerHTML="<h2 class='srh'>My class</h2><p class='mu'>Loading…</p>";
- clsCall("sclass",{t:curTok()}).then(function(r){if(!r.ok){if(r.auth){dl("kacc_s");location.reload();return}S.innerHTML="<h2 class='srh'>My class</h2>"+cE(r.err||"Could not load your class.");return}CLS.d=r;clsDraw()}).catch(function(){S.innerHTML="<h2 class='srh'>My class</h2>"+cE("Could not reach the server. Check your connection.")})}
+function clsLoad(){var S=clsSec("cls");if(!CLS.d&&remote()){var c=cGet("kclsS");if(c){CLS.d=c;clsDraw()}}if(!CLS.d)S.innerHTML="<h2 class='srh'>My class</h2><p class='mu'>Loading…</p>";
+ clsCall("sclass",{t:curTok()}).then(function(r){if(!r.ok){if(r.auth){dl("kacc_s");location.reload();return}S.innerHTML="<h2 class='srh'>My class</h2>"+cE(r.err||"Could not load your class.");return}if(remote())cPut("kclsS",r);CLS.d=r;clsDraw()}).catch(function(){S.innerHTML="<h2 class='srh'>My class</h2>"+cE("Could not reach the server. Check your connection.")})}
 function clsDraw(){var S=clsSec("cls"),r=CLS.d,h="<h2 class='srh'>My class</h2>"+(remote()?"":"<p class='cprev'>👀 Preview with sample students. Nothing here is saved. On your real website this uses your Google Sheet.</p>");
  if(!r.cls)h+="<div class='ccard'><h3>Join your teacher's class</h3><p class='mu'>Ask your teacher for their 6-letter teacher code.</p><div class='crow'><input id='cjc' class='cin' maxlength='8' placeholder='Teacher code' autocomplete='off' aria-label='Teacher code'><button type='button' class='hbtn p' id='cjb'>Send request</button></div><div id='cjm'></div></div>";
  else if(r.cls.status==="pending")h+="<div class='ccard'><h3>⏳ Waiting for "+esc(r.cls.teacher)+"</h3><p class='mu'>Your request was sent. When your teacher accepts it, your work appears here.</p><button type='button' class='chip' id='clv'>Cancel request</button></div>";
@@ -2693,15 +2697,32 @@ function clsDraw(){var S=clsSec("cls"),r=CLS.d,h="<h2 class='srh'>My class</h2>"
  var tb=$("ctb");if(tb)tb.onclick=function(){var why=$("ctr").value.trim();if(why.length<10){$("ctm").innerHTML=cE("Please write a short reason (one sentence).");return}tb.disabled=true;clsCall("tbecome",{t:curTok(),reason:why}).then(function(x){tb.disabled=false;if(!x.ok){$("ctm").innerHTML=cE(x.err||"Could not turn it on.");return}CU.teacher=x.teacher;classTabs();toast("Teacher access is on. Your code is "+x.teacher.code);refresh();goTab("tch")}).catch(function(){tb.disabled=false;$("ctm").innerHTML=cE("Could not reach the server.")})};
  var tg=$("ctg");if(tg)tg.onclick=function(){goTab("tch")};
  S.querySelectorAll("[data-ao]").forEach(function(b){b.onclick=function(){asgOpen(b.dataset.ao)}});
- S.querySelectorAll("[data-ad]").forEach(function(b){b.onclick=function(){b.disabled=true;clsCall("ssubmit",{t:curTok(),id:b.dataset.ad}).then(function(x){if(!x.ok){b.disabled=false;toast(x.err||"Could not save.");return}toast("Marked as done.");clsLoad()})}})}
-function asgCard(a){var dn=a.done,sc=dn&&a.type!=="lesson"&&a.type!=="q"&&a.type!=="n"?" · "+(a.type==="quiz"?dn.score+"/"+dn.total:dn.score+" points"):"";
+ S.querySelectorAll("[data-ad]").forEach(function(b){b.onclick=function(){var a=(r.assigns||[]).filter(function(x){return x.id===b.dataset.ad})[0]||{},o={t:curTok(),id:b.dataset.ad};
+  if(a.type==="q"||a.type==="n"){var p=qProg(a),tot=qTot(a,QAT[a.type]);if(!confirm("Send your score now? "+p.c+" correct out of "+tot+" ("+p.n+" answered). You cannot change it later."))return;o.score=p.c;o.total=tot}
+  b.disabled=true;clsCall("ssubmit",o).then(function(x){if(!x.ok){b.disabled=false;toast(x.err||"Could not save.");return}toast("Marked as done.");clsLoad()})}})}
+function scTxt(a,d){if(!d)return "";if(a.type==="cbt"||a.type==="ubt")return "✓ score "+d.score;if(d.total>1||a.type==="quiz")return "✓ "+d.score+"/"+d.total+" ("+Math.round(100*d.score/Math.max(1,d.total))+"%)";return "✓ done"}
+function qProg(a){try{var m=JSON.parse(localStorage.getItem("kasg:"+a.id)||"{}"),k=Object.keys(m),c=0;k.forEach(function(x){c+=m[x]});return {m:m,n:k.length,c:c}}catch(e){return {m:{},n:0,c:0}}}
+function qTot(a,QA){var s=a.spec||{},t=0;for(var i=+s.from;i<=+s.to;i++)t+=QA&&QA[i-1]?QA[i-1].length:1;return t}
+var QAT={};
+window.kAsgAns=function(ty,n,qd,QA){QAT[ty]=QA;var DD=CLS.d||(remote()&&typeof CU!=="undefined"&&CU?cGet("kclsS"):null);if(!DD||!DD.assigns)return;DD.assigns.forEach(function(a){var s=a.spec||{};if(a.type!==ty||a.done||n<+s.from||n>+s.to)return;
+  var p=qProg(a);for(var i=+s.from;i<=+s.to;i++)for(var j=0;j<(QA[i-1]||[]).length;j++){var d=qd[i+"-"+j];if(d&&!(i+"-"+j in p.m))p.m[i+"-"+j]=d[0]?1:0}
+  try{localStorage.setItem("kasg:"+a.id,JSON.stringify(p.m))}catch(e){}
+  var k=Object.keys(p.m),c=0;k.forEach(function(x){c+=p.m[x]});var tot=qTot(a,QA);
+  if(k.length>=tot&&!a._sent){a._sent=1;clsCall("ssubmit",{t:curTok(),id:a.id,score:c,total:tot}).then(function(x){if(!x.ok){a._sent=0;toast(x.err||"Could not send your score.");return}a.done={score:c,total:tot};if(remote())cPut("kclsS",DD);toast("Done! Your score "+c+"/"+tot+" was sent to your teacher.")}).catch(function(){a._sent=0})}
+  else if(k.length%10===0)toast(k.length+" of "+tot+" answered for "+a.title)})};
+function asgCard(a){var dn=a.done,sc=dn&&a.type!=="lesson"&&a.type!=="pdf"&&(a.type!=="q"&&a.type!=="n"||dn.total>1)?" · "+(a.type==="cbt"||a.type==="ubt"?dn.score+" points":dn.score+"/"+dn.total):"",pq=(a.type==="q"||a.type==="n")&&!dn?qProg(a):null;
  return "<div class='ccard casg"+(dn?" cdone":"")+"'><div class='cah'><span class='ckind k-"+esc(a.kind)+"'>"+kindName(a.kind)+"</span>"+dueText(dn?"":a.due)+"</div><b>"+esc(a.title)+"</b><span class='mu'>"+esc(typeText(a))+(dn?" · ✓ done"+sc:"")+"</span><div class='crow'>"+
- (a.type==="quiz"?(dn?"<button type='button' class='chip' data-ao='"+a.id+"'>Review</button>":"<button type='button' class='hbtn p' data-ao='"+a.id+"'>Start quiz</button>"):"<button type='button' class='hbtn"+(dn?" s":" p")+"' data-ao='"+a.id+"'>Open</button>"+(!dn&&(a.type==="lesson"||a.type==="q"||a.type==="n")?"<button type='button' class='chip' data-ad='"+a.id+"'>Mark as done</button>":"")+(!dn&&(a.type==="cbt"||a.type==="ubt")?"<span class='mu'>Finishes by itself when you complete the test.</span>":""))+"</div></div>"}
+ (a.type==="quiz"?(dn?"<button type='button' class='chip' data-ao='"+a.id+"'>Review</button>":"<button type='button' class='hbtn p' data-ao='"+a.id+"'>Start quiz</button>"):"<button type='button' class='hbtn"+(dn?" s":" p")+"' data-ao='"+a.id+"'>Open</button>"+(!dn&&(a.type==="lesson"||a.type==="pdf")?"<button type='button' class='chip' data-ad='"+a.id+"'>Mark as done</button>":"")+(!dn&&(a.type==="q"||a.type==="n")?"<button type='button' class='chip' data-ad='"+a.id+"'>Send my score now</button>":"")+(!dn&&(a.type==="cbt"||a.type==="ubt")?"<span class='mu'>Finishes by itself when you complete the test.</span>":""))+"</div></div>"}
 function asgOpen(id){var a=(CLS.d.assigns||[]).filter(function(x){return x.id===id})[0];if(!a)return;var s=a.spec||{};
  if(a.type==="lesson"){goTab("l");setTimeout(function(){try{openLesson(s.n-1)}catch(e){}},350)}
  else if(a.type==="q"||a.type==="n"){goTab(a.type);setTimeout(function(){var i=$(a.type==="q"?"qg":"lg");if(i){i.value=s.from;i.dispatchEvent(new Event("change"))}toast("Answer questions "+s.from+" to "+s.to+".")},450)}
  else if(a.type==="cbt"||a.type==="ubt"){goTab(a.type==="cbt"?"m":"u");toast("Choose test "+s.n+" and finish it. Your score is sent to your teacher.")}
- else if(a.type==="quiz")quizRun(a)}
+ else if(a.type==="quiz")quizRun(a)
+ else if(a.type==="pdf")pdfView(a.title,s)}
+function pdfView(title,s){var o=document.createElement("div");o.className="upm cpdf";
+ o.innerHTML="<div class='upb' role='dialog' aria-modal='true' aria-label='"+esc(title)+"'><button type='button' class='kofx' aria-label='Close'>×</button><h3>📄 "+esc(title)+"</h3><p class='mu'>"+esc(s.name||"")+(s.size?" · "+mbs(s.size):"")+" · <a href='"+esc(s.open||s.url||"#")+"' target='_blank' rel='noopener'>Open in a new tab</a></p>"+(s.url?"<iframe src='"+esc(s.url)+"' title='"+esc(title)+"' allow='autoplay' loading='lazy'></iframe>":"<p class='mu'>Preview only: the PDF opens on your real website.</p>")+"</div>";
+ function close(){o.remove();document.removeEventListener("keydown",k)}function k(e){if(e.key==="Escape")close()}document.addEventListener("keydown",k);
+ o.querySelector(".kofx").onclick=close;o.addEventListener("click",function(e){if(e.target===o)close()});document.body.appendChild(o)}
 function quizRun(a){var qs=a.spec.qs||[],ans=[],o=document.createElement("div");o.className="upm cqz";
  function close(){o.remove();document.removeEventListener("keydown",esc1)}function esc1(e){if(e.key==="Escape")close()}document.addEventListener("keydown",esc1);
  function draw(res){o.innerHTML="<div class='upb' role='dialog' aria-modal='true' aria-label='"+esc(a.title)+"'><button type='button' class='kofx' aria-label='Close'>×</button><h3>"+esc(a.title)+"</h3>"+(res?"<p class='cqs'>Score: <b>"+res.score+" / "+res.total+"</b></p>":"")+
@@ -2714,8 +2735,10 @@ function quizRun(a){var qs=a.spec.qs||[],ans=[],o=document.createElement("div");
  if(a.done&&a.type==="quiz"){draw({score:a.done.score,total:a.done.total})}else draw();document.body.appendChild(o)}
 
 /* ===== teacher side ===== */
-function tchLoad(){var S=clsSec("tch");if(!CLS.t)S.innerHTML="<h2 class='srh'>Teacher</h2><p class='mu'>Loading your class…</p>";
- clsCall("tdash",{t:curTok()}).then(function(r){if(!r.ok){if(r.auth){dl("kacc_s");location.reload();return}S.innerHTML="<h2 class='srh'>Teacher</h2>"+cE(r.err||"Could not load.");return}CLS.t=r;if(CU.teacher)CU.teacher.pend=r.students.filter(function(x){return x.status==="pending"}).length;clsBadge();tchDraw()}).catch(function(){S.innerHTML="<h2 class='srh'>Teacher</h2>"+cE("Could not reach the server.")})}
+function cGet(k){try{var v=JSON.parse(localStorage.getItem(k+":"+CU.email)||"null");return v&&v.ok?v:null}catch(e){return null}}
+function cPut(k,v){try{localStorage.setItem(k+":"+CU.email,JSON.stringify(v))}catch(e){}}
+function tchLoad(){var S=clsSec("tch");if(!CLS.t&&remote()){var c=cGet("kclsT");if(c){CLS.t=c;tchDraw()}}if(!CLS.t)S.innerHTML="<h2 class='srh'>Teacher</h2><p class='mu'>Loading your class…</p>";
+ clsCall("tdash",{t:curTok()}).then(function(r){if(!r.ok){if(r.auth){dl("kacc_s");location.reload();return}S.innerHTML="<h2 class='srh'>Teacher</h2>"+cE(r.err||"Could not load.");return}if(remote())cPut("kclsT",r);if(CLS.t&&CLS.form&&JSON.stringify(CLS.t)!==JSON.stringify(r)){CLS.t=r;return}CLS.t=r;if(CU.teacher)CU.teacher.pend=r.students.filter(function(x){return x.status==="pending"}).length;clsBadge();tchDraw()}).catch(function(){S.innerHTML="<h2 class='srh'>Teacher</h2>"+cE("Could not reach the server.")})}
 function tFilter(){return CLS.tf||"all"}
 function tchDraw(){var S=clsSec("tch"),r=CLS.t,acc=r.students.filter(function(x){return x.status==="accepted"}),pend=r.students.filter(function(x){return x.status==="pending"});
  var roomOpt=function(sel){return r.rooms.map(function(m){return "<option"+(m===sel?" selected":"")+">"+esc(m)+"</option>"}).join("")};
@@ -2727,24 +2750,41 @@ function tchDraw(){var S=clsSec("tch"),r=CLS.t,acc=r.students.filter(function(x)
  h+="<details class='ccard'><summary><b>Rooms</b> <span class='mu'>("+r.rooms.length+")</span></summary><p class='mu'>One room per line, up to 20. Students in a removed room move to the first room.</p><textarea id='trm' class='cin' rows='4'>"+esc(r.rooms.join("\n"))+"</textarea><button type='button' class='chip' id='twrs'>Save rooms</button></details>";
  // students
  var flt=tFilter(),list=acc.filter(function(x){return flt==="all"||x.room===flt});
- h+="<h3 class='cst'>Students</h3><div class='crow'><label class='mu'>Show <select id='tfl' class='cin'><option value='all'>All rooms</option>"+r.rooms.map(function(m){return "<option"+(m===flt?" selected":"")+">"+esc(m)+"</option>"}).join("")+"</select></label></div>";
+ h+="<h3 class='cst'>Students</h3><div class='crow'><label class='mu'>Show <select id='tfl' class='cin'><option value='all'>All rooms</option>"+r.rooms.map(function(m){return "<option"+(m===flt?" selected":"")+">"+esc(m)+"</option>"}).join("")+"</select></label><button type='button' class='chip' data-tw='"+(flt==="all"?"all":"room:"+esc(flt))+"'>📋 "+(flt==="all"?"All students' work":"Work in "+esc(flt))+"</button></div>";
  h+=list.length?"<div class='ctw'><table class='ctb'><thead><tr><th>Student</th><th>Room</th><th>Lessons done</th><th>Study, last 7 days</th><th>Last active</th><th>Latest mock</th><th>Work done</th><th></th></tr></thead><tbody>"+list.map(function(x){var p=x.prog||{},m=(p.mocks||[])[0],wd=0,wt=0;
    r.assigns.forEach(function(a){if(a.done&&x.email in a.done){wt++;if(a.done[x.email])wd++}});
-   return "<tr><td><b>"+esc(x.name||x.email)+"</b><br><span class='mu'>"+esc(x.email)+"</span></td><td><select class='cin' data-mv='"+esc(x.email)+"' aria-label='Room for "+esc(x.name)+"'>"+roomOpt(x.room)+"</select></td><td data-l='Lessons done'>"+(p.done||0)+" / 57</td><td data-l='Study, last 7 days'>"+(p.min7||0)+" min</td><td data-l='Last active'>"+(p.last?esc(p.last):"—")+"</td><td data-l='Latest mock'>"+(m?esc(m.t.toUpperCase()+" "+m.n+": "+m.sc):"—")+"</td><td data-l='Work done'>"+wd+" / "+wt+"</td><td><button type='button' class='chip' data-rm='"+esc(x.email)+"' aria-label='Remove "+esc(x.name)+"'>Remove</button></td></tr>"}).join("")+"</tbody></table></div>":"<p class='mu'>No students"+(flt==="all"?" yet. Share your code above.":" in this room.")+"</p>";
+   return "<tr><td><button type='button' class='clink' data-tw='s:"+esc(x.email)+"' title='See all work of "+esc(x.name||x.email)+"'>"+esc(x.name||x.email)+"</button><br><span class='mu'>"+esc(x.email)+"</span></td><td><select class='cin' data-mv='"+esc(x.email)+"' aria-label='Room for "+esc(x.name)+"'>"+roomOpt(x.room)+"</select></td><td data-l='Lessons done'>"+(p.done||0)+" / 57</td><td data-l='Study, last 7 days'>"+(p.min7||0)+" min</td><td data-l='Last active'>"+(p.last?esc(p.last):"—")+"</td><td data-l='Latest mock'>"+(m?esc(m.t.toUpperCase()+" "+m.n+": "+m.sc):"—")+"</td><td data-l='Work done'>"+wd+" / "+wt+"</td><td><button type='button' class='chip' data-rm='"+esc(x.email)+"' aria-label='Remove "+esc(x.name)+"'>Remove</button></td></tr>"}).join("")+"</tbody></table></div>":"<p class='mu'>No students"+(flt==="all"?" yet. Share your code above.":" in this room.")+"</p>";
  // give work
  h+="<h3 class='cst'>Give work</h3><div class='ccard' id='tgw'><div class='cgrid'>"+
   "<label>Kind<select id='twk' class='cin'><option value='seatwork'>Seatwork</option><option value='homework'>Homework</option><option value='mock'>Mock test</option></select></label>"+
   "<label>For<select id='twt' class='cin'><option value='all'>All my students</option>"+r.rooms.map(function(m){return "<option value='room:"+esc(m)+"'>Room: "+esc(m)+"</option>"}).join("")+acc.map(function(x){return "<option value='s:"+esc(x.email)+"'>Student: "+esc(x.name||x.email)+"</option>"}).join("")+"</select></label>"+
-  "<label>What<select id='twy' class='cin'><option value='lesson'>A lesson</option><option value='q'>Reading questions</option><option value='n'>Listening questions</option><option value='cbt'>CBT mock test</option><option value='ubt'>UBT mock test</option><option value='quiz'>My own quiz</option></select></label>"+
+  "<label>What<select id='twy' class='cin'><option value='lesson'>A lesson</option><option value='q'>Reading questions</option><option value='n'>Listening questions</option><option value='cbt'>CBT mock test</option><option value='ubt'>UBT mock test</option><option value='quiz'>My own quiz</option><option value='pdf'>A PDF file</option></select></label>"+
   "<label id='twnL'>Number<input id='twn' class='cin' type='number' min='1' max='57' value='1'></label>"+
   "<label id='twfL' hidden>From<input id='twf' class='cin' type='number' min='1' max='960' value='1'></label><label id='twtL' hidden>To<input id='twto' class='cin' type='number' min='1' max='960' value='40'></label>"+
   "<label>Title (optional)<input id='twti' class='cin' maxlength='80'></label><label>Due date (optional)<input id='twd' class='cin' type='date'></label></div>"+
   "<div id='twq' hidden><p class='mu'>Write each question, its choices, and pick the correct one.</p><div id='twql'></div><button type='button' class='chip' id='twqa'>+ Add question</button></div>"+
-  "<div id='twm'></div><button type='button' class='hbtn p' id='twsb'>Give work</button></div>";
+  "<div id='twpf' hidden><label class='mu'>PDF file<select id='twpd' class='cin'></select></label><div class='crow'><label class='chip cupl'>⬆ Upload a PDF<input type='file' id='twup' accept='application/pdf,.pdf' hidden></label><span class='mu' id='twus'></span></div><div class='kobar cbar'><i id='twub'></i></div></div>"+"<div id='twm'></div><button type='button' class='hbtn p' id='twsb'>Give work</button></div>";
  // given work
+ h+="<details class='ccard' id='tfm'><summary><b>My PDF files</b> <span class='mu' id='tfu'></span></summary><div id='tfl2'></div></details>";
  h+="<h3 class='cst'>Work you gave ("+r.assigns.length+")</h3>"+(r.assigns.length?r.assigns.slice().reverse().map(function(a){var ks=Object.keys(a.done||{}),dn=ks.filter(function(k){return a.done[k]}).length,tgt=a.target==="all"?"All students":/^room:/.test(a.target)?"Room: "+a.target.slice(5):"Student "+((acc.filter(function(x){return "s:"+x.email===a.target})[0]||{}).name||a.target.slice(2));
-   return "<details class='ccard casg'><summary><span class='ckind k-"+esc(a.kind)+"'>"+kindName(a.kind)+"</span> <b>"+esc(a.title)+"</b> <span class='mu'>· "+esc(tgt)+" · "+dn+" / "+ks.length+" done</span> "+dueText(a.due)+"</summary><p class='mu'>"+esc(typeText(a))+"</p><ul class='cdl'>"+ks.map(function(k){var s=a.done[k],st=(acc.filter(function(x){return x.email===k})[0]||{name:k});return "<li>"+esc(st.name||k)+": "+(s?(a.type==="quiz"?"✓ "+s.score+"/"+s.total:a.type==="cbt"||a.type==="ubt"?"✓ score "+s.score:"✓ done"):"<span class='mu'>not yet</span>")+"</li>"}).join("")+"</ul><button type='button' class='chip' data-un='"+a.id+"'>Delete this work</button></details>"}).join(""):"<p class='mu'>Nothing given yet.</p>");
+   return "<details class='ccard casg'><summary><span class='ckind k-"+esc(a.kind)+"'>"+kindName(a.kind)+"</span> <b>"+esc(a.title)+"</b> <span class='mu'>· <button type='button' class='clink' data-tw='"+esc(a.target)+"'>"+esc(tgt)+"</button> · "+dn+" / "+ks.length+" done</span> "+dueText(a.due)+"</summary><p class='mu'>"+esc(typeText(a))+"</p><ul class='cdl'>"+ks.map(function(k){var s=a.done[k],st=(acc.filter(function(x){return x.email===k})[0]||{name:k});return "<li>"+esc(st.name||k)+": "+(s?"<b class='csc'>"+scTxt(a,s)+"</b>":"<span class='mu'>"+(a.due&&Date.parse(a.due+"T23:59:59")<Date.now()?"⚠ late":"not yet")+"</span>")+"</li>"}).join("")+"</ul><button type='button' class='chip' data-un='"+a.id+"'>Delete this work</button></details>"}).join(""):"<p class='mu'>Nothing given yet.</p>");
  S.innerHTML=h;tchBind()}
+function workView(tg){var r=CLS.t,acc=r.students.filter(function(x){return x.status==="accepted"}),who,title;
+ if(/^s:/.test(tg)){who=acc.filter(function(x){return "s:"+x.email===tg});title=who[0]?(who[0].name||who[0].email):"Student"}
+ else if(/^room:/.test(tg)){var rm=tg.slice(5);who=acc.filter(function(x){return x.room===rm});title=rm}else{who=acc;title="All students"}
+ var as=r.assigns.slice().reverse(),h;
+ function cell(a,em){if(!a.done||!(em in a.done))return null;var d=a.done[em];if(!d)return {t:(a.due&&Date.parse(a.due+"T23:59:59")<Date.now())?"⚠ late":"not yet",ok:false};return {t:scTxt(a,d),ok:true}}
+ if(who.length===1){var st=who[0],mine=as.filter(function(a){return a.done&&st.email in a.done}),dn=mine.filter(function(a){return a.done[st.email]}).length,p=st.prog||{};
+  h="<h3>👤 "+esc(title)+"</h3><p class='mu'>"+esc(st.email)+" · "+esc(st.room||"")+" · "+dn+" of "+mine.length+" done · lessons "+(p.done||0)+"/57 · "+(p.min7||0)+" min this week</p>"+
+   (mine.length?"<ul class='cwl'>"+mine.map(function(a){var c=cell(a,st.email);return "<li class='"+(c.ok?"ok":"")+"'><span class='ckind k-"+esc(a.kind)+"'>"+kindName(a.kind)+"</span><span><b>"+esc(a.title)+"</b><br><span class='mu'>"+esc(typeText(a))+(a.due?" · due "+esc(a.due):"")+"</span></span><span class='cws'>"+c.t+"</span></li>"}).join("")+"</ul>":"<p class='mu'>No work given to this student yet.</p>")}
+ else{var cols=as.filter(function(a){return who.some(function(x){return a.done&&x.email in a.done})});
+  h="<h3>📋 "+esc(title)+"</h3><p class='mu'>"+who.length+" students · "+cols.length+" pieces of work. Tap a name to see one student.</p>"+
+   (who.length&&cols.length?"<div class='ctw'><table class='ctb cwm'><thead><tr><th>Student</th>"+cols.map(function(a){return "<th title='"+esc(a.title)+"'>"+esc(a.title.length>18?a.title.slice(0,17)+"…":a.title)+"<br><span class='mu'>"+kindName(a.kind)+"</span></th>"}).join("")+"<th>Done</th></tr></thead><tbody>"+
+    who.map(function(x){var n=0,t=0;return "<tr><td><button type='button' class='clink' data-tw2='s:"+esc(x.email)+"'>"+esc(x.name||x.email)+"</button></td>"+cols.map(function(a){var c=cell(a,x.email);if(!c)return "<td class='mu'>—</td>";t++;if(c.ok)n++;return "<td class='"+(c.ok?"cok":"cno")+"'>"+c.t+"</td>"}).join("")+"<td><b>"+n+"/"+t+"</b></td></tr>"}).join("")+"</tbody></table></div>":"<p class='mu'>"+(who.length?"No work given here yet.":"No students here yet.")+"</p>")}
+ var o=document.createElement("div");o.className="upm cwv";o.innerHTML="<div class='upb' role='dialog' aria-modal='true' aria-label='"+esc(title)+"'><button type='button' class='kofx' aria-label='Close'>×</button>"+h+"</div>";
+ function close(){o.remove();document.removeEventListener("keydown",k)}function k(e){if(e.key==="Escape")close()}document.addEventListener("keydown",k);
+ o.querySelector(".kofx").onclick=close;o.addEventListener("click",function(e){if(e.target===o)close()});
+ o.querySelectorAll("[data-tw2]").forEach(function(b){b.onclick=function(){close();workView(b.dataset.tw2)}});document.body.appendChild(o)}
 function tchBind(){var S=clsSec("tch"),r=CLS.t;CLS.form=0;var gw=$("tgw");if(gw){gw.addEventListener("input",function(){CLS.form=1});gw.addEventListener("focusin",function(){CLS.form=1})}
  function act(op,em,room){return clsCall("tdecide",{t:curTok(),op:op,email:em,room:room}).then(function(x){if(!x.ok){toast(x.err||"Could not save.");return}tchLoad()})}
  $("tcp").onclick=function(){try{navigator.clipboard.writeText(r.code);toast("Code copied: "+r.code)}catch(e){toast(r.code)}};
@@ -2755,13 +2795,14 @@ function tchBind(){var S=clsSec("tch"),r=CLS.t;CLS.form=0;var gw=$("tgw");if(gw)
  S.querySelectorAll("[data-un]").forEach(function(b){b.onclick=function(){if(!confirm("Delete this work for everyone it was given to?"))return;b.disabled=true;clsCall("tunassign",{t:curTok(),id:b.dataset.un}).then(function(){tchLoad()})}});
  $("twrs").onclick=function(){var rooms=$("trm").value.split(/\n/).map(function(x){return x.trim()}).filter(Boolean);clsCall("trooms",{t:curTok(),rooms:rooms}).then(function(x){if(!x.ok){toast(x.err);return}toast("Rooms saved.");tchLoad()})};
  $("tfl").onchange=function(){CLS.tf=this.value;tchDraw()};
+ S.querySelectorAll("[data-tw]").forEach(function(b){b.onclick=function(e){e.preventDefault();e.stopPropagation();workView(b.dataset.tw)}});
  // Teacher Plus payment
  var tp=$("tpay");if(tp)clsCall("plans",{}).then(function(cf){if(!cf||!cf.ok)return;var h="";if(cf.maya)h+="<button type='button' class='hbtn p' data-tpv='maya'>📲 Maya · QR Ph · card</button>";if(cf.paymongo)h+="<button type='button' class='hbtn p' data-tpv='paymongo'>💳 Card · GCash · Maya</button>";if(cf.paypal)h+="<button type='button' class='chip' data-tpv='paypal'>PayPal ($"+r.price.USD+")</button>";
   tp.innerHTML=h||"<span class='mu'>Online payment is not switched on yet.</span>";tp.querySelectorAll("[data-tpv]").forEach(function(b){b.onclick=function(){var t0=b.textContent;b.disabled=true;b.textContent="Opening secure payment…";
    clsCall("checkout",{t:curTok(),plan:"TeacherPlus",provider:b.dataset.tpv}).then(function(x){if(!x.ok){b.disabled=false;b.textContent=t0;$("tpm").innerHTML=cE(x.err||"Could not start the payment.");return}try{localStorage.setItem("kpay",JSON.stringify({ref:x.ref,url:x.url,at:Date.now()}))}catch(e){}location.href=x.url}).catch(function(){b.disabled=false;b.textContent=t0;$("tpm").innerHTML=cE("Could not reach the server.")})}})}).catch(function(){});
  // give-work form
  var gy=$("twy"),QS=[];
- function mode(){var y=gy.value;$("twnL").hidden=!(y==="lesson"||y==="cbt"||y==="ubt");$("twfL").hidden=$("twtL").hidden=!(y==="q"||y==="n");$("twq").hidden=y!=="quiz";$("twn").max=y==="lesson"?57:30;if(y==="cbt"||y==="ubt")$("twk").value="mock";if(y==="quiz"&&!QS.length)addQ()}
+ function mode(){var y=gy.value;$("twnL").hidden=!(y==="lesson"||y==="cbt"||y==="ubt");$("twfL").hidden=$("twtL").hidden=!(y==="q"||y==="n");$("twq").hidden=y!=="quiz";$("twpf").hidden=y!=="pdf";if(y==="pdf"&&$("twk").value==="mock")$("twk").value="homework";$("twn").max=y==="lesson"?57:30;if(y==="cbt"||y==="ubt")$("twk").value="mock";if(y==="quiz"&&!QS.length)addQ()}
  function addQ(){if(QS.length>=40)return;QS.push({q:"",o:["","","",""],a:0});drawQ()}
  function drawQ(){$("twql").innerHTML=QS.map(function(q,i){return "<fieldset class='cqb'><legend>Question "+(i+1)+"</legend><input class='cin' data-qi='"+i+"' maxlength='300' placeholder='Question' value='"+esc(q.q)+"'>"+q.o.map(function(t,j){return "<label class='cqc'><input type='radio' name='ga"+i+"' data-qa='"+i+"' value='"+j+"'"+(q.a===j?" checked":"")+" aria-label='Correct answer'><input class='cin' data-qo='"+i+"' data-j='"+j+"' maxlength='120' placeholder='Choice "+(j+1)+(j>1?" (optional)":"")+"' value='"+esc(t)+"'></label>"}).join("")+"<button type='button' class='chip' data-qd='"+i+"'>Remove question</button></fieldset>"}).join("");
   $("twql").querySelectorAll("[data-qi]").forEach(function(e){e.oninput=function(){QS[+e.dataset.qi].q=e.value}});
@@ -2769,8 +2810,29 @@ function tchBind(){var S=clsSec("tch"),r=CLS.t;CLS.form=0;var gw=$("tgw");if(gw)
   $("twql").querySelectorAll("[data-qa]").forEach(function(e){e.onchange=function(){QS[+e.dataset.qa].a=+e.value}});
   $("twql").querySelectorAll("[data-qd]").forEach(function(e){e.onclick=function(){QS.splice(+e.dataset.qd,1);drawQ()}})}
  gy.onchange=mode;$("twqa").onclick=addQ;mode();
+ function files(fl,used,cap){r.files=fl;r.used=used;r.cap=cap;var left=cap-used;
+  $("twpd").innerHTML=fl.length?fl.map(function(f){return "<option value='"+esc(f.id)+"'>"+esc(f.name)+" ("+mbs(f.size)+")</option>"}).join(""):"<option value=''>No PDF yet: upload one</option>";
+  $("tfu").textContent="("+mbs(used)+" of "+mbs(cap)+" used)";
+  $("twus").textContent=mbs(left)+" free of "+mbs(cap)+(left<5*1048576?" · delete old files to make space":"");
+  $("tfl2").innerHTML=(fl.length?"<ul class='cfl'>"+fl.map(function(f){return "<li><span>📄 "+esc(f.name)+" <span class='mu'>"+mbs(f.size)+"</span></span><button type='button' class='chip' data-fd='"+esc(f.id)+"'>Delete</button></li>"}).join("")+"</ul>":"<p class='mu'>No files yet. Choose “A PDF file” in Give work to upload one.</p>")+"<div class='kobar cbar'><i style='width:"+Math.min(100,Math.round(used/cap*100))+"%'></i></div><p class='mu'>Up to "+mbs(cap)+" in total. Deleting a file also removes the work that uses it.</p>";
+  $("tfl2").querySelectorAll("[data-fd]").forEach(function(b){b.onclick=function(){if(!confirm("Delete this PDF? Work that uses it is removed from your students too."))return;b.disabled=true;clsCall("tfdel",{t:curTok(),id:b.dataset.fd}).then(function(x){if(!x.ok){b.disabled=false;toast(x.err||"Could not delete.");return}files(x.files,x.used,x.cap);toast("File deleted.");tchLoad()})}})}
+ files(r.files||[],r.used||0,r.cap||52428800);
+ $("twup").onchange=function(){var f=this.files&&this.files[0];this.value="";if(!f)return;
+  if(!/\.pdf$/i.test(f.name)&&f.type!=="application/pdf"){toast("Please choose a PDF file.");return}
+  if(f.size>r.cap-r.used){$("twm").innerHTML=cE("This file is "+mbs(f.size)+" but you only have "+mbs(r.cap-r.used)+" left of "+mbs(r.cap)+". Delete some files in My PDF files first.");$("tfm").open=true;return}
+  var bar=$("twub"),st=$("twus");st.textContent="Uploading "+f.name+"… 0%";bar.style.width="0%";CLS.form=1;
+  if(!remote()){var id="p"+Date.now();r.files.push({id:id,name:f.name,size:f.size});files(r.files,r.used+f.size,r.cap);$("twpd").value=id;toast("Preview: the file is not really uploaded here.");return}
+  clsCall("tup",{t:curTok(),step:"start",name:f.name,size:f.size}).then(function(x){if(!x.ok)throw x;var up=x.up,CH=x.chunk||4194304;
+   function send(start){if(start>=f.size)return;var blob=f.slice(start,Math.min(f.size,start+CH));
+    return new Promise(function(ok,no){var fr=new FileReader();fr.onload=function(){ok(String(fr.result).split(",")[1])};fr.onerror=no;fr.readAsDataURL(blob)}).then(function(b64){
+     return (function tryit(n){return clsCall("tup",{t:curTok(),up:up,start:start,data:b64}).catch(function(e){if(n<2)return new Promise(function(w){setTimeout(w,1500)}).then(function(){return tryit(n+1)});throw e})})(0)}).then(function(y){if(!y.ok)throw y;
+     var pct=Math.round(Math.min(f.size,start+CH)/f.size*100);bar.style.width=pct+"%";st.textContent="Uploading "+f.name+"… "+pct+"%";
+     if(y.done){files(y.files,y.used,y.cap);$("twpd").value=y.file.id;st.textContent="✓ Uploaded "+y.file.name+" · "+mbs(y.cap-y.used)+" free";return}
+     return send(y.next||start+CH)})}
+   return send(0)}).catch(function(e){bar.style.width="0%";st.textContent="";$("twm").innerHTML=cE((e&&e.err)||"Upload failed. Check your connection and try again.");if(e&&e.full)$("tfm").open=true})};
  $("twsb").onclick=function(){var y=gy.value,spec={},b=this;
   if(y==="lesson"||y==="cbt"||y==="ubt")spec.n=+$("twn").value;else if(y==="q"||y==="n"){spec.from=+$("twf").value;spec.to=+$("twto").value}
+  else if(y==="pdf"){spec.f=$("twpd").value;if(!spec.f){$("twm").innerHTML=cE("Upload or choose a PDF file first.");return}}
   else{var bad=0;spec.qs=QS.map(function(q){var o=[],a=-1;q.o.forEach(function(t,j){t=t.trim();if(t){if(j===q.a)a=o.length;o.push(t)}});if(!q.q.trim()||o.length<2||a<0)bad++;return {q:q.q.trim(),o:o,a:a}});if(bad){$("twm").innerHTML=cE(bad+" question(s) need text, at least 2 choices, and the correct choice filled in.");return}}
   b.disabled=true;clsCall("tassign",{t:curTok(),w:{type:y,kind:$("twk").value,target:$("twt").value,title:$("twti").value,due:$("twd").value,spec:spec}}).then(function(x){b.disabled=false;if(!x.ok){$("twm").innerHTML=cE(x.err||"Could not save.");return}toast("Work given.");CLS.form=0;tchLoad()}).catch(function(){b.disabled=false;$("twm").innerHTML=cE("Could not reach the server.")})}}
 

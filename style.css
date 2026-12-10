@@ -1460,3 +1460,39 @@ nav button[data-t="tch"][data-n]:not([data-n=""])::after{content:attr(data-n);ma
  .cqz .upb{width:calc(100vw - 20px);padding:16px}
 }
 @media (min-width:481px) and (max-width:820px){.kbar .kba>.kbm.kbp{left:auto;right:8px;width:min(440px,calc(100vw - 16px))}}
+/* 960 questions: pictures sharp on laptops, readable on tablets and phones */
+html:root body #qc,html:root body #lc{width:100%;max-width:800px;margin:0 auto;border-radius:10px}
+html:root body #qz img,html:root body #lz img{width:min(1200px,96vw);max-width:none;border-radius:8px}
+@media (max-width:820px){html:root body #qz img,html:root body #lz img{width:max(800px,150vw)}}
+html:root body #qz,html:root body #lz{-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+.kqhint{display:none;text-align:center;font-size:12.5px;opacity:.75;margin:6px 0 0}
+@media (max-width:820px){.kqhint{display:block}}
+.kqzx{position:fixed;top:10px;right:12px;z-index:60;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#0f172a;font-size:22px;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+/* teacher PDF files, work views */
+.clsx .cupl{cursor:pointer;display:inline-flex;align-items:center}
+.clsx .cbar{height:6px;border-radius:99px;background:rgba(148,163,184,.25);overflow:hidden;margin:8px 0}
+.clsx .cbar i{display:block;height:100%;width:0;background:#60a5fa;transition:width .3s}
+.clsx #twpf{margin-top:10px}.clsx #twpf label{display:flex;flex-direction:column;gap:4px;max-width:520px}
+.clsx .cfl{list-style:none;margin:8px 0;padding:0}
+.clsx .cfl li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.clsx .clink,.cwv .clink{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer}
+.clsx .clink:hover,.cwv .clink:hover{color:#93c5fd}
+html[data-theme=light] .clsx .clink:hover,html[data-theme=light] .cwv .clink:hover{color:#1d4ed8}
+.cwv .upb{width:min(980px,calc(100vw - 24px));max-height:88vh;overflow:auto;position:relative}
+.cwv .cwl{list-style:none;margin:10px 0 0;padding:0}
+.cwv .cwl li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(148,163,184,.25)}
+.cwv .cwl li.ok .cws{color:#4ade80}.cwv .cws{font-weight:700;white-space:nowrap}
+html[data-theme=light] .cwv .cwl li.ok .cws{color:#15803d}
+.cwv .ckind{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:rgba(96,165,250,.18)}
+.cwv .ctw{overflow:auto;border:1px solid rgba(148,163,184,.3);border-radius:12px}
+.cwv .ctb{border-collapse:collapse;font-size:.9rem;min-width:100%}
+.cwv .ctb th,.cwv .ctb td{padding:8px 10px;border-bottom:1px solid rgba(148,163,184,.25);text-align:left;white-space:nowrap}
+.cwv .ctb td.cok{color:#4ade80;font-weight:700}.cwv .ctb td.cno{opacity:.75}
+html[data-theme=light] .cwv .ctb td.cok{color:#15803d}
+.cpdf .upb{width:min(1000px,calc(100vw - 16px));height:min(90vh,1100px);display:flex;flex-direction:column;position:relative}
+.cpdf iframe{flex:1;width:100%;border:0;border-radius:10px;background:#fff;min-height:300px}
+@media (max-width:600px){.cwv .cwl li{grid-template-columns:1fr auto}.cwv .cwl li .ckind{grid-column:1/-1;justify-self:start}}
+html:root body #qz,html:root body #lz{z-index:2147483000;padding:58px 8px 16px}
+html:root body .kqzx{z-index:2147483001}
+@media (max-width:600px){html:root body .qimg{margin-left:-8px;margin-right:-8px}html:root body #qc,html:root body #lc{width:100%!important;height:auto!important}}
+.clsx .cdl .csc{color:#4ade80}html[data-theme=light] .clsx .cdl .csc{color:#15803d}
