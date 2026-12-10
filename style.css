@@ -1496,3 +1496,14 @@ html:root body #qz,html:root body #lz{z-index:2147483000;padding:58px 8px 16px}
 html:root body .kqzx{z-index:2147483001}
 @media (max-width:600px){html:root body .qimg{margin-left:-8px;margin-right:-8px}html:root body #qc,html:root body #lc{width:100%!important;height:auto!important}}
 .clsx .cdl .csc{color:#4ade80}html[data-theme=light] .clsx .cdl .csc{color:#15803d}
+/* student: working on teacher's work */
+#kasgb{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9000;display:flex;align-items:center;gap:10px;width:min(820px,calc(100vw - 20px));padding:10px 12px;border-radius:16px;background:#0f2744;color:#f1f5f9;border:1px solid rgba(147,197,253,.35);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#kasgb[hidden]{display:none}
+#kasgb .kat{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#kasgb .kat .mu{color:#cbd5e1}
+#kasgb .chip{color:#f1f5f9}
+html[data-theme=light] #kasgb{background:#fff;color:#0f172a;border-color:#cbd5e1;box-shadow:0 10px 30px rgba(15,23,42,.18)}
+html[data-theme=light] #kasgb .kat .mu{color:#475569}html[data-theme=light] #kasgb .chip{color:#0f172a}
+body.kasg-on{padding-bottom:84px}
+@media (max-width:600px){#kasgb{flex-wrap:wrap;gap:8px}#kasgb .kat{order:-1;flex-basis:100%;white-space:normal}#kasgb .hbtn{flex:1}body.kasg-on{padding-bottom:128px}}
+.cpdf .casf{justify-content:space-between;margin-top:10px}
