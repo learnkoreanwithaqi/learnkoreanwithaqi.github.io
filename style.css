@@ -1377,3 +1377,48 @@ html[data-theme=light] .kof .kowhy{color:#92400e;background:#fffbeb}
 html.kver nav button.tlock::after{content:"";margin:0}
 html:root.kver body nav button.tlock{border-style:solid!important;opacity:.5;cursor:progress}
 html.kver .hmg{opacity:.5;pointer-events:none}
+/* ===== My class / Teacher ===== */
+section.clsx{max-width:1100px;margin:0 auto}
+.clsx .ccard{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.clsx .ccard h3{margin:0 0 6px;font-size:1.05rem}
+.clsx .cst{margin:20px 0 10px;font-size:1.05rem}
+.clsx .crow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.clsx .cin{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--bd);background:transparent;color:inherit;min-width:0}
+.clsx textarea.cin{width:100%;box-sizing:border-box;margin:6px 0}
+.clsx select.cin option{color:#0f172a}
+.clsx #cjc{text-transform:uppercase;letter-spacing:.2em;font-weight:700;width:11em}
+.clsx .cerr{color:#fca5a5;margin:8px 0 0;font-size:.92rem}
+html[data-theme=light] .clsx .cerr{color:#b91c1c}
+.clsx .chd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.clsx .casg b{display:block;margin:4px 0 2px}
+.clsx .casg.cdone{opacity:.78}
+.clsx .cah{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.clsx .ckind{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:rgba(96,165,250,.18);color:inherit}
+.clsx .ckind.k-homework{background:rgba(250,204,21,.22)}
+.clsx .ckind.k-mock{background:rgba(244,114,182,.22)}
+.clsx .cdue{font-size:12px;opacity:.85}.clsx .cdue.late{color:#fca5a5;opacity:1;font-weight:700}
+html[data-theme=light] .clsx .cdue.late{color:#b91c1c}
+.clsx .tcode{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.clsx .tcode>div{display:flex;flex-direction:column;gap:2px}
+.clsx .tcd{font-size:2rem;letter-spacing:.25em;font-family:ui-monospace,Menlo,Consolas,monospace}
+.clsx .crq{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.clsx .ctw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px}
+.clsx .ctb{width:100%;border-collapse:collapse;font-size:.92rem}
+.clsx .ctb th,.clsx .ctb td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+.clsx .ctb th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;opacity:.8;white-space:nowrap}
+.clsx .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.clsx .cgrid label{display:flex;flex-direction:column;gap:4px;font-size:.9rem}
+.clsx .cgrid label[hidden]{display:none}
+.clsx .cqb{border:1px solid var(--bd);border-radius:12px;padding:10px;margin:0 0 10px;display:flex;flex-direction:column;gap:6px}
+.clsx .cqc{display:flex;gap:8px;align-items:center}.clsx .cqc .cin{flex:1}
+.clsx #gsb{margin-top:10px}
+.clsx details.ccard summary{cursor:pointer}
+.clsx .cdl{margin:6px 0 10px;padding-left:18px}
+.cqz .upb{max-height:88vh;overflow:auto;position:relative}
+.cqz .cqq{border:1px solid rgba(148,163,184,.4);border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.cqz .cqq legend{font-weight:700;padding:0 4px}
+.cqz .cqo{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;cursor:pointer}
+.cqz .cqo.ok{background:rgba(34,197,94,.22)}.cqz .cqo.no{background:rgba(239,68,68,.22)}
+.cqz .cqs{font-size:1.1rem}
+@media (max-width:600px){.clsx .tcd{font-size:1.6rem}.clsx .ctb{font-size:.85rem}}
+.clsx .cprev{background:rgba(250,204,21,.15);border:1px solid rgba(250,204,21,.45);border-radius:10px;padding:8px 12px;font-size:.92rem}
