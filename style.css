@@ -1422,3 +1422,11 @@ html[data-theme=light] .clsx .cdue.late{color:#b91c1c}
 .cqz .cqs{font-size:1.1rem}
 @media (max-width:600px){.clsx .tcd{font-size:1.6rem}.clsx .ctb{font-size:.85rem}}
 .clsx .cprev{background:rgba(250,204,21,.15);border:1px solid rgba(250,204,21,.45);border-radius:10px;padding:8px 12px;font-size:.92rem}
+/* top bar: keep menu and clock apart now that Class was added */
+.kbar .kbr{margin-left:14px}
+.kbar .kbw.kb-t1 .kbck{display:none}
+.kbar .kbw.kb-t2 .kbn .kbt{padding-left:7px;padding-right:7px;font-size:13px}
+.kbar .kbw.kb-t2 .kbl span{display:none}
+.kbar .kbw.kb-mob .kbn{display:none}
+.kbar .kbw.kb-mob .kbmg{display:block;position:static}
+.kbar .kbw.kb-mob .kbr{margin-left:auto}
