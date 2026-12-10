@@ -1430,3 +1430,33 @@ html[data-theme=light] .clsx .cdue.late{color:#b91c1c}
 .kbar .kbw.kb-mob .kbn{display:none}
 .kbar .kbw.kb-mob .kbmg{display:block;position:static}
 .kbar .kbw.kb-mob .kbr{margin-left:auto}
+/* dropdown lists readable in both themes */
+html[data-theme=dark] select option,html[data-theme=dark] select optgroup{background:#12263d;color:#e8eef5}
+html[data-theme=light] select option,html[data-theme=light] select optgroup{background:#fff;color:#0f172a}
+html[data-theme=dark] select{color-scheme:dark}
+html[data-theme=light] select{color-scheme:light}
+.clsx select.cin option{color:inherit}
+html[data-theme=dark] .clsx select.cin option{background:#12263d;color:#e8eef5}
+html[data-theme=light] .clsx select.cin option{background:#fff;color:#0f172a}
+/* class badge (pending student requests) */
+#kbar .kbg[data-ts="cls,tch"] .kbt[data-n]::after{content:attr(data-n);display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:6px;padding:0 5px;border-radius:99px;background:#ef4444;color:#fff;font-size:11px;font-weight:700}
+nav button[data-t="tch"][data-n]:not([data-n=""])::after{content:attr(data-n);margin-left:6px;padding:0 6px;border-radius:99px;background:#ef4444;color:#fff;font-size:11px;font-weight:700}
+/* phones and tablets: account panel and menus stay on screen */
+@media (max-width:820px){
+ .kbar .kba>.kbm.kbp{position:fixed;left:8px;right:8px;top:76px;min-width:0;width:auto;max-height:calc(100vh - 92px);overflow:auto}
+ .kbar .kbmg>.kbm.kbmob{max-height:calc(100vh - 92px)}
+ .clsx .ccard{padding:12px}
+ .clsx .crq,.clsx .tcode,.clsx .chd{flex-direction:column;align-items:flex-start}
+ .clsx .crow .cin,.clsx .crow select{flex:1 1 140px}
+ .clsx .cgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){.clsx .cgrid{grid-template-columns:1fr}}
+@media (max-width:820px){
+ .clsx .ctb thead{display:none}
+ .clsx .ctb,.clsx .ctb tbody,.clsx .ctb tr,.clsx .ctb td{display:block;width:100%;box-sizing:border-box}
+ .clsx .ctb tr{border-bottom:1px solid var(--bd);padding:8px 0}
+ .clsx .ctb td{border:0;padding:3px 10px}
+ .clsx .ctb td[data-l]::before{content:attr(data-l)": ";opacity:.7;font-size:.85em}
+ .cqz .upb{width:calc(100vw - 20px);padding:16px}
+}
+@media (min-width:481px) and (max-width:820px){.kbar .kba>.kbm.kbp{left:auto;right:8px;width:min(440px,calc(100vw - 16px))}}
